@@ -1,0 +1,10 @@
+data/bem_data.nc
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+src/watertap_contrib/wec_ro/wave_models/surrogate/wave/data/test_wave_data.*
+src/watertap_contrib/wec_ro/wave_models/surrogate/wave/data/test_wave_surrogate.json
+src/watertap_contrib/wec_ro/ro_models/surrogate/ro/data/test_ro_data.*
+src/watertap_contrib/wec_ro/ro_models/surrogate/ro/data/test_ro_surrogate.json
