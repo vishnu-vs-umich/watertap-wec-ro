@@ -1,0 +1,21 @@
+run_simulation.py            run()
+ ├─ surrogate_artifacts.py   SurrogateArtifacts / reset()
+ ├─ train_surrogates.py      train_surrogates()            [if --train-surrogates]
+ │   ├─ run_wec_wave.py       generate_wave_data → run_wave_single → _wecopttool_power_trace/_synthetic_power_trace
+ │   ├─ wave_surrogate.py     WaveSurrogate(...)  ─► core\wave_ro_base.py create_rbf_surrogate()
+ │   ├─ run_watertap_ro.py    generate_ro_data → run_watertap_ro_single → _ro_watertap/_ro_analytical
+ │   └─ ro_surrogate.py       ROSurrogate(...)    ─► core\wave_ro_base.py create_rbf_surrogate()
+ ├─ wec_runtime.py           default_sea_states()
+ ├─ config.py                OptimizationConfig / ROConfig / CouplingConfig / EconomicConfig
+ ├─ wec_runtime.py           generate_power_traces()
+ │   ├─ (synthetic)           _generate_synthetic_trace()
+ │   ├─ (wecopttool)          run_wec_wave.py _wecopttool_power_trace() → _load_or_create_bem_data(), wec.solve()
+ │   └─ (wave-surrogate)      surrogate_artifacts.py eval_wave() + _generate_profile_around_mean()
+ ├─ coupler.py               optimize_design_and_control()
+ │   └─ ro_model.py           simulate_ro_scenario()   (per design × scenario × timestep)
+ │       ├─ (surrogate-formula) _ro_production_from_formula()
+ │       ├─ (watertap)          run_watertap_ro.py run_watertap_ro_single()
+ │       └─ (ro-surrogate)      surrogate_artifacts.py eval_ro()
+ │   └─ coupler.py            _weighted_kpis() → LCOW
+ ├─ ro_model.py              simulate_ro_scenario()   (best design, representative)
+ └─ run_simulation.py        write CSV/JSON + _print_terminal_summary()

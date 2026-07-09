@@ -66,6 +66,28 @@ conda activate watertap-wec-ro
 python .\src\watertap_contrib\wec_ro\integration\run_wave_ro_case.py
 ```
 
+## Run scenario optimizer (wec-ro-desal style runtime)
+
+```powershell
+conda activate watertap-wec-ro
+python -m watertap_contrib.wec_ro.simulation.run_simulation --quick-test
+```
+
+Train surrogate artifacts and run with surrogate backends:
+
+```powershell
+conda activate watertap-wec-ro
+python -m watertap_contrib.wec_ro.simulation.run_simulation `
+  --reset-surrogates --train-surrogates `
+  --wec-backend wave-surrogate --ro-backend ro-surrogate --quick-test
+```
+
+Standalone surrogate training command:
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.train_surrogates --reset-surrogates
+```
+
 ## Run tests
 
 ```powershell
