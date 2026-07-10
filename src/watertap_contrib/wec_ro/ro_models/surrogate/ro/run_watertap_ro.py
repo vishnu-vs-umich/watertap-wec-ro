@@ -36,6 +36,12 @@ DEFAULT_MIN_LOAD_KW = 10.0
 DEFAULT_A_COMP = 4.2e-12             # Water permeability [m/Pa/s]
 DEFAULT_B_COMP = 3.5e-8              # Salt permeability [m/s]
 
+# Plant is designed around a fixed feed flow; pump power then sets the
+# achievable feed pressure (dP = eta * P / Q). This makes permeate rise with
+# available power over the sensitive pressure range instead of saturating.
+DESIGN_FEED_FLOW_KG_S = 17.0         # Fixed RO feed mass flow [kg/s]
+MAX_FEED_PRESSURE_BAR = 75.0         # Membrane pressure limit [bar]
+
 
 # ---------------------------------------------------------------------------
 # Low-level: single operating point
@@ -168,7 +174,7 @@ def generate_ro_data(
         specific_energy_kwh_m3, pressure_bar, recovery
     """
     if p_pump_values is None:
-        p_pump_values = np.linspace(20.0, 300.0, 10)
+        p_pump_values = np.linspace(30.0, 175.0, 25)
     if membrane_area_values is None:
         membrane_area_values = np.array([400.0, 700.0, 1000.0])
     if dataset_filename is None:
@@ -243,9 +249,15 @@ def _ro_watertap(
             "Install with: pip install -e ."
         ) from exc
 
-    # Convert pump power to volumetric feed flow at nominal pressure
-    feed_vol_m3s = (p_pump_kw * 1e3 * pump_efficiency) / nominal_pressure_pa
-    feed_mass_kg_s = np.clip(feed_vol_m3s * 1000.0, 0.01, 5.0)
+    # Fixed design feed flow; pump power sets the achievable feed pressure.
+    # More available power -> higher pressure -> higher flux -> more permeate,
+    # until the membrane pressure limit is reached.
+    feed_mass_kg_s = DESIGN_FEED_FLOW_KG_S
+    feed_vol_m3s = feed_mass_kg_s / 1000.0
+    operating_pressure_pa = (p_pump_kw * 1e3 * pump_efficiency) / feed_vol_m3s
+    operating_pressure_pa = float(
+        np.clip(operating_pressure_pa, 0.0, MAX_FEED_PRESSURE_BAR * 1e5)
+    )
 
     salinity_fraction = feed_salinity_g_per_l / 1000.0
     nacl_flow = feed_mass_kg_s * salinity_fraction
@@ -263,7 +275,7 @@ def _ro_watertap(
 
     m.fs.unit.inlet.flow_mass_phase_comp[0, "Liq", "NaCl"].fix(nacl_flow)
     m.fs.unit.inlet.flow_mass_phase_comp[0, "Liq", "H2O"].fix(water_flow)
-    m.fs.unit.inlet.pressure[0].fix(nominal_pressure_pa)
+    m.fs.unit.inlet.pressure[0].fix(operating_pressure_pa)
     m.fs.unit.inlet.temperature[0].fix(298.15)
     m.fs.unit.area.fix(membrane_area_m2)
     m.fs.unit.A_comp.fix(DEFAULT_A_COMP)
@@ -373,8 +385,8 @@ def _save_dataframe(df: pd.DataFrame, filename: str) -> None:
 
 if __name__ == "__main__":
     df = generate_ro_data(
-        p_pump_values=np.linspace(20.0, 300.0, 15),
-        membrane_area_values=np.array([400.0, 700.0, 1000.0]),
+        p_pump_values=np.linspace(30.0, 175.0, 25),
+        membrane_area_values=np.array([400.0, 600.0, 800.0, 1000.0]),
         backend="analytical",
         dataset_filename=os.path.join(__location__, "data", "test_ro_data.pkl"),
     )
