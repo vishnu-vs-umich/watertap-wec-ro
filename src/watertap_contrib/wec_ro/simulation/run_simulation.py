@@ -13,7 +13,6 @@ from watertap_contrib.wec_ro.config import (
     ROConfig,
 )
 from watertap_contrib.wec_ro.coupling.coupler import optimize_design_and_control
-from watertap_contrib.wec_ro.ro_runtime.ro_model import DesignCandidate, simulate_ro_scenario
 from watertap_contrib.wec_ro.simulation.surrogate_artifacts import SurrogateArtifacts
 from watertap_contrib.wec_ro.simulation.train_surrogates import train_surrogates
 from watertap_contrib.wec_ro.simulation.wec_runtime import (
@@ -114,7 +113,7 @@ def run(
         wecopt_bem_path=wecopt_bem_path,
     )
 
-    best, ranking, best_scenarios = optimize_design_and_control(
+    best, ranking, best_scenarios, timeseries = optimize_design_and_control(
         traces=traces,
         ro_cfg=ROConfig(),
         coupling_cfg=CouplingConfig(),
@@ -123,31 +122,20 @@ def run(
         ro_backend=ro_backend,
         artifacts=artifacts,
     )
-    best_design = DesignCandidate(
-        pump_size_kw=best["pump_size_kw"],
-        membrane_area_m2=best["membrane_area_m2"],
-        storage_size_kwh=best["storage_size_kwh"],
-        min_load_fraction=best["min_load_fraction"],
-    )
 
     representative_id = int(
         best_scenarios.sort_values("weight", ascending=False).iloc[0]["scenario"]
     )
-    representative_trace = traces.loc[traces["scenario"] == representative_id].reset_index(drop=True)
-    representative_timeseries, _ = simulate_ro_scenario(
-        scenario_trace=representative_trace,
-        design=best_design,
-        ro_cfg=ROConfig(),
-        coupling_cfg=CouplingConfig(),
-        backend=ro_backend,
-        artifacts=artifacts,
-    )
+    representative_timeseries = timeseries.loc[
+        timeseries["scenario"] == representative_id
+    ].reset_index(drop=True)
 
     output_dir = Path("results")
     output_dir.mkdir(parents=True, exist_ok=True)
     traces.to_csv(output_dir / "wavebot_power_traces.csv", index=False)
     ranking.to_csv(output_dir / "design_ranking.csv", index=False)
     best_scenarios.to_csv(output_dir / "best_design_kpis_by_scenario.csv", index=False)
+    timeseries.to_csv(output_dir / "timeseries.csv", index=False)
     representative_timeseries.to_csv(
         output_dir / "best_design_representative_timeseries.csv", index=False
     )
@@ -160,6 +148,7 @@ def run(
         "ranking": ranking,
         "scenario_kpis": best_scenarios,
         "best_design_summary": best,
+        "timeseries": timeseries,
         "representative_timeseries": representative_timeseries,
         "wec_backend": wec_backend,
         "ro_backend": ro_backend,

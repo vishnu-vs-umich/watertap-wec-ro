@@ -92,7 +92,7 @@ def run_wave_single(
     else:
         raise ValueError(f"Unsupported wave backend '{backend}'.")
 
-    p_pump_kw = np.clip(p_wec_kw * conversion_efficiency, 0.0, None)
+    p_pump_kw = np.clip(p_wec_kw * conversion_efficiency, 0.0, rated_kw)
 
     return {
         "hs_m": hs_m,

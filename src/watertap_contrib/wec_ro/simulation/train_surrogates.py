@@ -17,6 +17,12 @@ from watertap_contrib.wec_ro.simulation.surrogate_artifacts import SurrogateArti
 
 RO_PUMP_MIN_KW = 20.0
 RO_PUMP_MAX_KW = 300.0
+# RO surrogate training range for pump power [kW]. Chosen so that, at the fixed
+# design feed flow, the pump power maps onto the sensitive membrane-pressure
+# band (~40-75 bar). Below the lower bound the RO is starved (zero permeate);
+# above the upper bound feed pressure clips at the membrane limit.
+RO_TRAIN_PUMP_MIN_KW = 30.0
+RO_TRAIN_PUMP_MAX_KW = 175.0
 PTO_REFERENCE_VELOCITY_MPS = 1.0
 
 
@@ -99,7 +105,7 @@ def train_surrogates(
 
     ro_backend_map = {"surrogate-formula": "analytical", "watertap": "watertap"}
     generate_ro_data(
-        p_pump_values=np.linspace(RO_PUMP_MIN_KW, RO_PUMP_MAX_KW, ro_points),
+        p_pump_values=np.linspace(RO_TRAIN_PUMP_MIN_KW, RO_TRAIN_PUMP_MAX_KW, ro_points),
         membrane_area_values=np.array([400.0, 600.0, 800.0, 1000.0]),
         backend=ro_backend_map[ro_backend],
         dataset_filename=str(artifacts.ro_data),

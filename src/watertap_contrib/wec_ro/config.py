@@ -41,7 +41,7 @@ class EconomicConfig:
 
 @dataclass(frozen=True)
 class OptimizationConfig:
-    pump_size_kw: tuple[float, ...] = (120.0, 160.0, 200.0, 240.0, 280.0)
-    membrane_area_m2: tuple[float, ...] = (400.0, 600.0, 800.0, 1000.0, 1200.0)
+    pump_size_kw: tuple[float, ...] = (100.0, 120.0, 140.0, 160.0)
+    membrane_area_m2: tuple[float, ...] = (400.0, 600.0, 800.0, 1000.0)
     storage_size_kwh: tuple[float, ...] = (0.0, 150.0, 300.0, 450.0, 600.0)
     min_load_fraction: tuple[float, ...] = (0.30, 0.35, 0.40, 0.45)

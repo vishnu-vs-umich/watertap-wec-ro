@@ -23,7 +23,7 @@ def optimize_design_and_control(
     opt_cfg: OptimizationConfig,
     ro_backend: str = "watertap",
     artifacts: SurrogateArtifacts | None = None,
-) -> tuple[dict[str, float], pd.DataFrame, pd.DataFrame]:
+) -> tuple[dict[str, float], pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     scenario_groups = list(traces.groupby("scenario", as_index=False))
     weights = (
         traces.groupby("scenario", as_index=False)["weight"]
@@ -35,6 +35,7 @@ def optimize_design_and_control(
     evaluations: list[dict[str, float]] = []
     best_summary: dict[str, float] | None = None
     best_scenario_kpis: pd.DataFrame | None = None
+    best_timeseries: pd.DataFrame | None = None
 
     for pump_kw, area_m2, storage_kwh, min_load in product(
         opt_cfg.pump_size_kw,
@@ -49,8 +50,9 @@ def optimize_design_and_control(
             min_load_fraction=float(min_load),
         )
         scenario_rows: list[dict[str, float]] = []
+        scenario_traces: list[pd.DataFrame] = []
         for scenario_id, scenario_trace in scenario_groups:
-            _, kpi = simulate_ro_scenario(
+            timeseries, kpi = simulate_ro_scenario(
                 scenario_trace=scenario_trace,
                 design=design,
                 ro_cfg=ro_cfg,
@@ -65,6 +67,7 @@ def optimize_design_and_control(
                     **kpi,
                 }
             )
+            scenario_traces.append(timeseries)
 
         scenario_kpis = pd.DataFrame(scenario_rows)
         expected_kpis = _weighted_kpis(scenario_kpis, econ_cfg, design)
@@ -80,14 +83,16 @@ def optimize_design_and_control(
         if best_summary is None or record["lcow_usd_m3"] < best_summary["lcow_usd_m3"]:
             best_summary = record
             best_scenario_kpis = scenario_kpis
+            best_timeseries = pd.concat(scenario_traces, ignore_index=True)
 
-    if best_summary is None or best_scenario_kpis is None:
+    if best_summary is None or best_scenario_kpis is None or best_timeseries is None:
         raise RuntimeError("No design candidates were evaluated.")
 
     return (
         best_summary,
         pd.DataFrame(evaluations).sort_values("lcow_usd_m3"),
         best_scenario_kpis,
+        best_timeseries,
     )
 
 

@@ -75,9 +75,11 @@ class SurrogateArtifacts:
             {"p_pump_kw": [p_pump_kw], "membrane_area_m2": [membrane_area_m2]}
         )
         out = surrogate.evaluate_surrogate(df).iloc[0]
+        # RBF surrogates can undershoot slightly near the zero-permeate floor;
+        # clamp physical quantities to valid ranges.
         return {
-            "permeate_m3_h": float(out["permeate_m3_h"]),
+            "permeate_m3_h": max(0.0, float(out["permeate_m3_h"])),
             "specific_energy_kwh_m3": float(out["specific_energy_kwh_m3"]),
-            "pressure_bar": float(out["pressure_bar"]),
-            "recovery": float(out["recovery"]),
+            "pressure_bar": max(0.0, float(out["pressure_bar"])),
+            "recovery": float(min(1.0, max(0.0, float(out["recovery"])))),
         }
