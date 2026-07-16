@@ -59,6 +59,8 @@ def run(
     train_surrogates_flag: bool = False,
     reset_surrogates: bool = False,
     sea_states_file: str | None = None,
+    wec_scale_factor: float | None = None,
+    design_summary_for_training: str | None = None,
 ) -> dict[str, pd.DataFrame | dict[str, float] | str]:
     artifacts = SurrogateArtifacts()
     if reset_surrogates:
@@ -69,6 +71,8 @@ def run(
             wec_backend="wecopttool" if wec_backend == "wave-surrogate" else "synthetic",
             ro_backend="watertap" if ro_backend == "ro-surrogate" else "surrogate-formula",
             wecopt_bem_path=wecopt_bem_path,
+            wec_scale_factor=wec_scale_factor,
+            design_summary_path=design_summary_for_training,
         )
 
     if wec_backend == "wave-surrogate" and not artifacts.wave_surrogate.exists():
@@ -176,6 +180,20 @@ if __name__ == "__main__":
         help="Path to WecOptTool BEM NetCDF file.",
     )
     parser.add_argument(
+        "--wec-scale-factor",
+        type=float,
+        default=None,
+        help="Optional WaveBot scale factor for surrogate retraining.",
+    )
+    parser.add_argument(
+        "--design-summary-for-training",
+        default=None,
+        help=(
+            "Optional demand_design_optimization summary JSON with "
+            "selected_scale_factor used when retraining surrogates."
+        ),
+    )
+    parser.add_argument(
         "--quick-test", action="store_true", help="Run reduced-size test workload."
     )
     parser.add_argument(
@@ -206,5 +224,7 @@ if __name__ == "__main__":
         train_surrogates_flag=args.train_surrogates,
         reset_surrogates=args.reset_surrogates,
         sea_states_file=args.sea_states_file,
+        wec_scale_factor=args.wec_scale_factor,
+        design_summary_for_training=args.design_summary_for_training,
     )
     _print_terminal_summary(results)

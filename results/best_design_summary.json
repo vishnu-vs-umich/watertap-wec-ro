@@ -1,11 +1,11 @@
 {
-  "pump_size_kw": 140.0,
+  "pump_size_kw": 120.0,
   "membrane_area_m2": 1000.0,
-  "storage_size_kwh": 0.0,
-  "min_load_fraction": 0.3,
-  "specific_energy_kwh_m3": 7.032859164725548,
-  "water_variability_cv": 0.22153743705058276,
-  "uptime_fraction": 0.9989583333333334,
-  "lcow_usd_m3": 0.6942125910154869,
-  "annual_water_m3": 140893.9353322813
+  "storage_size_kwh": 150.0,
+  "min_load_fraction": 0.4,
+  "specific_energy_kwh_m3": 113.63422638529921,
+  "water_variability_cv": 1.3525846732335731,
+  "uptime_fraction": 0.484375,
+  "lcow_usd_m3": 19.454992902227655,
+  "annual_water_m3": 3264.8617830867674
 }

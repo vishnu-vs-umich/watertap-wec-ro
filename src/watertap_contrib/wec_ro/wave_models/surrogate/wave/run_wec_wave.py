@@ -38,6 +38,23 @@ DEFAULT_CONVERSION_EFF = (
     DEFAULT_PTO_EFFICIENCY * DEFAULT_ELECTRICAL_EFFICIENCY * DEFAULT_VFD_EFFICIENCY
 )
 
+DEFAULT_WAVEBOT_R1_M = 0.88
+DEFAULT_WAVEBOT_R2_M = 0.35
+DEFAULT_WAVEBOT_H1_M = 0.17
+DEFAULT_WAVEBOT_H2_M = 0.37
+DEFAULT_WAVEBOT_FREEBOARD_M = 0.01
+
+
+def wavebot_dimensions(scale_factor: float = 1.0) -> dict[str, float]:
+    return {
+        "scale_factor": float(scale_factor),
+        "r1_m": DEFAULT_WAVEBOT_R1_M * float(scale_factor),
+        "r2_m": DEFAULT_WAVEBOT_R2_M * float(scale_factor),
+        "h1_m": DEFAULT_WAVEBOT_H1_M * float(scale_factor),
+        "h2_m": DEFAULT_WAVEBOT_H2_M * float(scale_factor),
+        "freeboard_m": DEFAULT_WAVEBOT_FREEBOARD_M * float(scale_factor),
+    }
+
 
 # ---------------------------------------------------------------------------
 # Low-level: single sea-state runner
@@ -52,6 +69,7 @@ def run_wave_single(
     bem_data_path: str | None = None,
     conversion_efficiency: float = DEFAULT_CONVERSION_EFF,
     max_pto_force_n: float = 750.0,
+    wec_scale_factor: float = 1.0,
 ) -> dict:
     """
     Run the wave model for one sea state and return a result dictionary.
@@ -87,6 +105,7 @@ def run_wave_single(
             bem_data_path,
             max_pto_force_n=max_pto_force_n,
             return_velocity_trace=True,
+            wec_scale_factor=wec_scale_factor,
         )
         pto_velocity_rms_m_s = float(np.sqrt(np.mean(np.square(velocity_trace_m_s))))
     else:
@@ -118,6 +137,7 @@ def generate_wave_data(
     bem_data_path: str | None = None,
     conversion_efficiency: float = DEFAULT_CONVERSION_EFF,
     max_pto_force_n: float = 750.0,
+    wec_scale_factor: float = 1.0,
     save_data: bool = True,
     use_multiprocessing: bool = False,
     processes: int = 4,
@@ -180,6 +200,7 @@ def generate_wave_data(
             bem_data_path,
             conversion_efficiency,
             max_pto_force_n,
+            wec_scale_factor,
         )
         for h, t in zip(hs_flat, tp_flat)
     ]
@@ -227,6 +248,7 @@ def _wecopttool_power_trace(
     bem_data_path: str | None,
     max_pto_force_n: float = 750.0,
     return_velocity_trace: bool = False,
+    wec_scale_factor: float = 1.0,
 ) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
     """
     Run WecOptTool for one sea state and return the mechanical power trace [kW].
@@ -250,8 +272,20 @@ def _wecopttool_power_trace(
     f1 = 1.0 / tp_s
     freq = wot.frequency(f1, nfreq, False)
 
-    bem_path = Path(bem_data_path or "data/bem_data.nc")
-    bem_data = _load_or_create_bem_data(bem_path, freq, wot, xr, cpy, load_from_meshio)
+    if bem_data_path:
+        bem_path = Path(bem_data_path)
+    else:
+        scale_tag = str(round(float(wec_scale_factor), 4)).replace('.', '_')
+        bem_path = Path(f"data/bem_data_sf{scale_tag}.nc")
+    bem_data = _load_or_create_bem_data(
+        bem_path,
+        freq,
+        wot,
+        xr,
+        cpy,
+        load_from_meshio,
+        wec_scale_factor=wec_scale_factor,
+    )
 
     amplitude = hs_m / 2.0
     waves = wot.waves.regular_wave(f1, nfreq, f1, amplitude, 0.0, 0.0)
@@ -339,7 +373,15 @@ def _extract_mech_trace(pto_tdom, var_name: str) -> np.ndarray | None:
     return np.asarray(arr.squeeze().values, dtype=float)
 
 
-def _load_or_create_bem_data(bem_path, freq, wot, xr, cpy, load_from_meshio):
+def _load_or_create_bem_data(
+    bem_path,
+    freq,
+    wot,
+    xr,
+    cpy,
+    load_from_meshio,
+    wec_scale_factor: float = 1.0,
+):
     expected_omega = 2.0 * np.pi * np.asarray(freq, dtype=float)
     if bem_path.exists():
         try:
@@ -353,7 +395,7 @@ def _load_or_create_bem_data(bem_path, freq, wot, xr, cpy, load_from_meshio):
             pass
 
     bem_path.parent.mkdir(parents=True, exist_ok=True)
-    wb = wot.geom.WaveBot()
+    wb = wot.geom.WaveBot(scale_factor=wec_scale_factor)
     mesh = wb.mesh(mesh_size_factor=0.2)
     mesh_obj = load_from_meshio(mesh, "WaveBot")
     lid_mesh = mesh_obj.generate_lid(-2e-2)

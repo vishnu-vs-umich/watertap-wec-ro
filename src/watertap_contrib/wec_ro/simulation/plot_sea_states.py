@@ -150,8 +150,8 @@ def plot_sea_states(
     hs_axis = grid["hs_axis"]
 
     panels = [
-        (axes[0], grid["power"], "WEC delivered pump power [kW]", "viridis", "delivered_pump_kw"),
-        (axes[1], grid["water"], "RO water output [m3/h]", "YlGnBu", "water_m3_h"),
+        (axes[0], grid["power"], "WEC delivered pump power [kW]", "viridis", "delivered_pump_kw", ".2f"),
+        (axes[1], grid["water"], "RO water output [m3/h]", "YlGnBu", "water_m3_h", ".2f"),
     ]
 
     run_labels = list(dict.fromkeys(history["run_label"].tolist()))
@@ -162,7 +162,7 @@ def plot_sea_states(
         for k, label in enumerate(run_labels)
     }
 
-    for ax, field, title, cmap, annot_col in panels:
+    for ax, field, title, cmap, annot_col, annot_fmt in panels:
         cf = ax.contourf(tp_axis, hs_axis, field, levels=20, cmap=cmap)
         fig.colorbar(cf, ax=ax, shrink=0.9)
         ax.set_xlabel("Peak period Tp [s]")
@@ -191,7 +191,7 @@ def plot_sea_states(
             )
         for _, row in history.iterrows():
             ax.annotate(
-                f"{row[annot_col]:.1f}",
+                f"{row[annot_col]:{annot_fmt}}",
                 (row["tp_s"], row["hs_m"]),
                 textcoords="offset points",
                 xytext=(7, 7),

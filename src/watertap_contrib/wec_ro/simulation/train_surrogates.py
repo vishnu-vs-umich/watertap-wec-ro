@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 
 import numpy as np
 from idaes.core import FlowsheetBlock
@@ -24,6 +26,36 @@ RO_PUMP_MAX_KW = 300.0
 RO_TRAIN_PUMP_MIN_KW = 30.0
 RO_TRAIN_PUMP_MAX_KW = 175.0
 PTO_REFERENCE_VELOCITY_MPS = 1.0
+
+
+def _resolve_wec_scale_factor(
+    wec_scale_factor: float | None = None,
+    design_summary_path: str | None = None,
+) -> float:
+    if wec_scale_factor is not None:
+        if wec_scale_factor <= 0.0:
+            raise ValueError("wec_scale_factor must be > 0.")
+        return float(wec_scale_factor)
+
+    if design_summary_path is None:
+        return 1.0
+
+    summary_path = Path(design_summary_path)
+    if not summary_path.exists():
+        raise FileNotFoundError(
+            f"Design summary file '{summary_path}' was not found."
+        )
+
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    if "selected_scale_factor" not in data:
+        raise KeyError(
+            f"Design summary '{summary_path}' does not contain 'selected_scale_factor'."
+        )
+
+    scale = float(data["selected_scale_factor"])
+    if scale <= 0.0:
+        raise ValueError("selected_scale_factor must be > 0.")
+    return scale
 
 
 def _pto_force_limit_from_pump_power_kw(
@@ -86,12 +118,18 @@ def train_surrogates(
     wave_hs_values: np.ndarray | None = None,
     wave_tp_values: np.ndarray | None = None,
     ro_points: int = 25,
+    wec_scale_factor: float | None = None,
+    design_summary_path: str | None = None,
 ) -> SurrogateArtifacts:
     artifacts.ensure_dirs()
 
     hs_values = wave_hs_values if wave_hs_values is not None else np.array([0.5, 1.5, 2.5, 3.5])
     tp_values = wave_tp_values if wave_tp_values is not None else np.array([5.0, 7.0, 9.0, 11.0])
     max_pto_force_n = _pto_force_limit_from_pump_power_kw(RO_PUMP_MAX_KW)
+    resolved_wec_scale_factor = _resolve_wec_scale_factor(
+        wec_scale_factor=wec_scale_factor,
+        design_summary_path=design_summary_path,
+    )
 
     generate_wave_data(
         hs_values=hs_values,
@@ -100,6 +138,7 @@ def train_surrogates(
         bem_data_path=wecopt_bem_path,
         dataset_filename=str(artifacts.wave_data),
         max_pto_force_n=max_pto_force_n,
+        wec_scale_factor=resolved_wec_scale_factor,
     )
     _train_wave_surrogate(str(artifacts.wave_data), str(artifacts.wave_surrogate))
 
@@ -134,6 +173,15 @@ if __name__ == "__main__":
         default="watertap",
     )
     parser.add_argument("--wecopt-bem-path", default=None)
+    parser.add_argument("--wec-scale-factor", type=float, default=None)
+    parser.add_argument(
+        "--design-summary",
+        default=None,
+        help=(
+            "Optional JSON from demand_design_optimization containing "
+            "selected_scale_factor. Ignored when --wec-scale-factor is provided."
+        ),
+    )
     parser.add_argument("--reset-surrogates", action="store_true")
     args = parser.parse_args()
 
@@ -145,6 +193,8 @@ if __name__ == "__main__":
         wec_backend=args.wec_backend,
         ro_backend=args.ro_backend,
         wecopt_bem_path=args.wecopt_bem_path,
+        wec_scale_factor=args.wec_scale_factor,
+        design_summary_path=args.design_summary,
     )
     print(
         {

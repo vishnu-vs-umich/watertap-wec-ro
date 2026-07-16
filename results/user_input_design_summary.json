@@ -1,0 +1,116 @@
+{
+  "water_demand_value": 100000.0,
+  "water_demand_unit": "gpd",
+  "water_demand_m3_day": 378.54117840000004,
+  "required_pump_kw": 87.62527277777778,
+  "selected_scale_factor": 5.0,
+  "available_mean_pump_kw": 90.10924272754514,
+  "available_mean_wec_kw": 118.2709644430017,
+  "shortfall_kw": 0.0,
+  "meets_demand": true,
+  "estimated_water_m3_day": 389.271928582995,
+  "estimated_water_gpd": 102834.76429918436,
+  "ro_specific_energy_kwh_m3": 5.0,
+  "uptime_target": 0.9,
+  "max_pto_force_n": 337613.7939350094,
+  "wec_dimensions": {
+    "scale_factor": 5.0,
+    "r1_m": 4.4,
+    "r2_m": 1.75,
+    "h1_m": 0.8500000000000001,
+    "h2_m": 1.85,
+    "freeboard_m": 0.05
+  },
+  "scale_sweep": [
+    {
+      "scale_factor": 5.0,
+      "mean_pump_kw": 90.10924272754514,
+      "mean_wec_kw": 118.2709644430017,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 0.0,
+      "objective": 5.0
+    },
+    {
+      "scale_factor": 5.555555555555555,
+      "mean_pump_kw": 88.33879496518949,
+      "mean_wec_kw": 112.79399562645212,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 0.0,
+      "objective": 5.555555555555555
+    },
+    {
+      "scale_factor": 6.111111111111111,
+      "mean_pump_kw": 85.27337845992996,
+      "mean_wec_kw": 106.7136383998632,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 2.3518943178478224,
+      "objective": 2358.005428958934
+    },
+    {
+      "scale_factor": 6.666666666666667,
+      "mean_pump_kw": 82.65438998000967,
+      "mean_wec_kw": 101.99984373207513,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 4.9708827977681125,
+      "objective": 4977.549464434779
+    },
+    {
+      "scale_factor": 7.222222222222222,
+      "mean_pump_kw": 79.77820095630547,
+      "mean_wec_kw": 97.58656875959899,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 7.847071821472312,
+      "objective": 7854.294043694535
+    },
+    {
+      "scale_factor": 7.777777777777778,
+      "mean_pump_kw": 77.34864410142347,
+      "mean_wec_kw": 94.05346351775532,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 10.276628676354306,
+      "objective": 10284.406454132084
+    },
+    {
+      "scale_factor": 8.333333333333334,
+      "mean_pump_kw": 75.3248490748617,
+      "mean_wec_kw": 91.27517444192937,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 12.300423702916078,
+      "objective": 12308.757036249412
+    },
+    {
+      "scale_factor": 8.88888888888889,
+      "mean_pump_kw": 73.9133607891967,
+      "mean_wec_kw": 89.44586575302684,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 13.711911988581079,
+      "objective": 13720.800877469968
+    },
+    {
+      "scale_factor": 9.444444444444445,
+      "mean_pump_kw": 72.7104612348145,
+      "mean_wec_kw": 87.97314886531073,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 14.914811542963278,
+      "objective": 14924.255987407723
+    },
+    {
+      "scale_factor": 10.0,
+      "mean_pump_kw": 71.7475571448974,
+      "mean_wec_kw": 86.80146782714112,
+      "max_pto_force_n": 337613.7939350094,
+      "required_pump_kw": 87.62527277777778,
+      "shortfall_kw": 15.877715632880381,
+      "objective": 15887.715632880381
+    }
+  ]
+}

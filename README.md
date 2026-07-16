@@ -127,6 +127,53 @@ Notes:
   different results; high-energy states (Hs 2.5-3.5 m) may saturate the
   smallest pump and yield results identical to the defaults.
 
+## User-input demand-driven WEC sizing
+
+You can size WaveBot geometry from a community water-demand target by
+back-calculating required RO pump power, then searching WaveBot scale factors
+against weighted sea-state power from the selected wave backend.
+
+Example (synthetic backend, fast):
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.demand_design_optimization `
+  --water-demand 100000 --water-demand-unit gpd `
+  --wec-backend synthetic --n-scale-samples 10
+```
+
+Example (WecOptTool backend, higher fidelity/slower):
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.demand_design_optimization `
+  --water-demand 100000 --water-demand-unit gpd `
+  --wec-backend wecopttool --n-scale-samples 10
+```
+
+Outputs:
+
+- `results\user_input_design_summary.json`
+- `results\user_input_design_summary_scale_sweep.csv`
+
+The summary includes:
+
+- required pump power from user demand
+- selected `scale_factor`
+- estimated WaveBot dimensions (`r1`, `r2`, `h1`, `h2`)
+- whether the searched design meets demand
+
+Use the demand summary directly during surrogate retraining:
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.run_simulation `
+  --reset-surrogates --train-surrogates `
+  --wec-backend wave-surrogate --ro-backend ro-surrogate `
+  --design-summary-for-training results\user_input_design_summary.json `
+  --sea-states-file data\sea_states.csv
+```
+
+You may also pass `--wec-scale-factor <value>` directly. When both are
+provided, `--wec-scale-factor` takes precedence.
+
 ## Surrogate artifacts: training and reset
 
 The surrogate backends require trained artifacts at
