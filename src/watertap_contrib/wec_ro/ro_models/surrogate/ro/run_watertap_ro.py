@@ -35,6 +35,9 @@ DEFAULT_PUMP_EFFICIENCY = 0.80
 DEFAULT_MIN_LOAD_KW = 10.0
 DEFAULT_A_COMP = 4.2e-12             # Water permeability [m/Pa/s]
 DEFAULT_B_COMP = 3.5e-8              # Salt permeability [m/s]
+DEFAULT_CHANNEL_HEIGHT_M = 7.0e-4    # Feed-channel height [m]
+DEFAULT_SPACER_POROSITY = 0.97       # Feed-spacer porosity [-]
+DEFAULT_MEMBRANE_LENGTH_M = 20.0     # Membrane length for geometry closure [m]
 
 # Plant is designed around a fixed feed flow; pump power then sets the
 # achievable feed pressure (dP = eta * P / Q). This makes permeate rise with
@@ -239,6 +242,7 @@ def _ro_watertap(
         from watertap.core import (
             ConcentrationPolarizationType,
             MassTransferCoefficient,
+            PressureChangeType,
         )
         from watertap.core.solvers import get_solver
         from watertap.property_models.NaCl_prop_pack import NaClParameterBlock
@@ -268,9 +272,10 @@ def _ro_watertap(
     m.fs.properties = NaClParameterBlock()
     m.fs.unit = ReverseOsmosis0D(
         property_package=m.fs.properties,
-        concentration_polarization_type=ConcentrationPolarizationType.none,
-        mass_transfer_coefficient=MassTransferCoefficient.none,
-        has_pressure_change=False,
+        concentration_polarization_type=ConcentrationPolarizationType.calculated,
+        mass_transfer_coefficient=MassTransferCoefficient.calculated,
+        has_pressure_change=True,
+        pressure_change_type=PressureChangeType.calculated,
     )
 
     m.fs.unit.inlet.flow_mass_phase_comp[0, "Liq", "NaCl"].fix(nacl_flow)
@@ -281,6 +286,9 @@ def _ro_watertap(
     m.fs.unit.A_comp.fix(DEFAULT_A_COMP)
     m.fs.unit.B_comp.fix(DEFAULT_B_COMP)
     m.fs.unit.permeate.pressure[0].fix(101325.0)
+    m.fs.unit.feed_side.channel_height.fix(DEFAULT_CHANNEL_HEIGHT_M)
+    m.fs.unit.feed_side.spacer_porosity.fix(DEFAULT_SPACER_POROSITY)
+    m.fs.unit.length.fix(DEFAULT_MEMBRANE_LENGTH_M)
 
     flow_scale = 1.0 / max(water_flow, 1e-3)
     m.fs.properties.set_default_scaling(

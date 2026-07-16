@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+}
+
+\definecolor{headerblue}{RGB}{30, 80, 140}
+\definecolor{rowgray}{RGB}{245, 245, 245}
+
+% Column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\title{%
+    \textbf{WaterTAP \texttt{ReverseOsmosis0D} Model Configuration} \\[0.4em]
+    \large Design Choices, Available Options, and Rationale
+}
+\author{WaterTAP-WEC-RO Project}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Overview}
+% ============================================================
+
+The \texttt{ReverseOsmosis0D} model from WaterTAP is used in
+\texttt{run\_watertap\_ro.py} as the \emph{truth model} that generates the
+training dataset for the RO surrogate.  The model is invoked inside
+\texttt{\_ro\_watertap()}, which solves one steady-state operating point per
+call and returns permeate flow, specific energy consumption, pressure, and
+volumetric recovery.
+
+Because the purpose is surrogate \emph{data generation} (sweeping pump power
+and membrane area across a grid of $\sim$75 points), every configuration
+choice prioritises solver robustness and speed while retaining the core
+thermodynamic fidelity needed to produce physically meaningful training data.
+
+The relevant WaterTAP documentation is available at:\\
+\url{https://watertap.readthedocs.io/en/latest/technical_reference/unit_models/reverse_osmosis_0D.html}
+
+% ============================================================
+\section{Flowsheet and Block Setup}
+% ============================================================
+
+\begin{table}[h!]
+\centering
+\caption{Flowsheet and property block configuration.}
+\label{tab:flowsheet}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{3.2cm} L{3.5cm} L{7.5cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Setting} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Rationale} \\
+\midrule
+\texttt{FlowsheetBlock} \texttt{dynamic} &
+\texttt{False} &
+The WaterTAP docs state that membrane unit models do not yet support dynamic
+behaviour.  Each call to \texttt{\_ro\_watertap()} represents a single
+steady-state snapshot, so steady-state is both required and appropriate. \\
+\rowcolor{rowgray}
+\texttt{property\_package} &
+\texttt{NaClParameterBlock} &
+NaCl is the canonical two-component (H\textsubscript{2}O + NaCl) surrogate
+for seawater in WaterTAP.  It captures the osmotic pressure behaviour of
+$\approx 35$\,g/L saltwater and is the property pack used in all WaterTAP
+SWRO reference examples. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{ReverseOsmosis0D Constructor Configuration}
+% ============================================================
+
+The unit is instantiated as:
+
+\begin{verbatim}
+m.fs.unit = ReverseOsmosis0D(
+    property_package=m.fs.properties,
+    concentration_polarization_type=ConcentrationPolarizationType.none,
+    mass_transfer_coefficient=MassTransferCoefficient.none,
+    has_pressure_change=False,
+)
+\end{verbatim}
+
+\subsection{Concentration Polarization Type}
+
+\begin{table}[h!]
+\centering
+\caption{Available options for \texttt{concentration\_polarization\_type}.}
+\label{tab:cp_options}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{5cm} L{8.5cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Option} &
+\color{white}\textbf{Description} \\
+\midrule
+\texttt{ConcentrationPolarizationType.none} &
+Simplifying assumption: concentration polarization is ignored entirely. \\
+\rowcolor{rowgray}
+\texttt{ConcentrationPolarizationType.fixed} &
+User specifies an estimated value for the CP modulus
+$CP_\text{mod} = C_\text{interface}/C_\text{bulk}$. \\
+\texttt{ConcentrationPolarizationType.calculated} \textit{(default)} &
+Model computes the membrane-interface concentration using the film-theory
+equation:
+$C_\text{interface} = C_\text{bulk}\exp(J_w/k_f) -
+(J_s/J_w)(\exp(J_w/k_f)-1)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Value chosen:} \texttt{ConcentrationPolarizationType.none}
+
+\textbf{Rationale:}  The \texttt{calculated} option is the physically rigorous
+default but introduces three additional degrees of freedom that require fixing:
+feed-spacer porosity, feed-channel height, and membrane length or width (or
+inlet Reynolds number).  These are membrane-module design parameters that are
+not being swept in the surrogate training study.  Because the goal is to learn
+the macro-level relationship
+\mbox{(pump power, membrane area) $\to$ (permeate, SEC, recovery)}, ignoring
+the CP layer reduces model complexity without materially affecting the
+surrogate's accuracy at the system level.
+
+\subsection{Mass Transfer Coefficient}
+
+\begin{table}[h!]
+\centering
+\caption{Available options for \texttt{mass\_transfer\_coefficient}.}
+\label{tab:mtc_options}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{5cm} L{8.5cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Option} &
+\color{white}\textbf{Description} \\
+\midrule
+\texttt{MassTransferCoefficient.none} &
+Mass transfer coefficient $k_f$ is not used in any calculation. \\
+\rowcolor{rowgray}
+\texttt{MassTransferCoefficient.fixed} &
+User specifies an estimated value for $k_f$ in the feed channel. \\
+\texttt{MassTransferCoefficient.calculated} \textit{(default)} &
+Model calculates $k_f$ via Sherwood correlation:
+$Sh = 0.46\,(Re\,Sc)^{0.36}$,
+$k_f = D\,Sh / d_h$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Value chosen:} \texttt{MassTransferCoefficient.none}
+
+\textbf{Rationale:}  This choice is \emph{required} for internal consistency
+with \texttt{ConcentrationPolarizationType.none}.  The mass transfer
+coefficient $k_f$ appears only in the CP film-theory equation.  If CP is not
+being calculated, $k_f$ has no equation to enter, and including it would
+create a dangling variable.  Setting both to \texttt{none} produces a
+well-determined system.
+
+\subsection{Pressure Change}
+
+\begin{table}[h!]
+\centering
+\caption{Available options for \texttt{has\_pressure\_change} and
+\texttt{pressure\_change\_type}.}
+\label{tab:dp_options}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{4.5cm} L{9cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Option} &
+\color{white}\textbf{Description} \\
+\midrule
+\texttt{has\_pressure\_change=False} \textit{(default)} &
+No $\Delta P$ variable is created; pressure is uniform along the feed channel. \\
+\rowcolor{rowgray}
+\texttt{PressureChangeType.fixed\_per\_stage} &
+User fixes a single lumped $\Delta P$ value across the membrane stage. \\
+\texttt{PressureChangeType.fixed\_per\_unit\_length} &
+User fixes average $dP/dx$ along the feed channel. \\
+\rowcolor{rowgray}
+\texttt{PressureChangeType.calculated} &
+Model computes $\Delta P$ from the Darcy friction factor correlation:
+$\Delta P/\Delta x = f\,\rho\,v_f^2 / (2\,d_h)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Value chosen:} \texttt{has\_pressure\_change=False}
+
+\textbf{Rationale:}  The \texttt{ReverseOsmosis0D} model is zero-dimensional
+(lumped parameter), meaning there is no spatial coordinate along the membrane
+to resolve a pressure gradient over.  Enabling pressure drop calculation
+(\texttt{calculated}) would additionally require channel height, spacer
+porosity, and membrane length — the same extra DOFs discussed above.
+For the purposes of generating a smooth (power, area) training grid, the
+uniform-pressure assumption is adequate.
+
+% ============================================================
+\section{Fixed Degrees of Freedom}
+% ============================================================
+
+Per the WaterTAP docs, the RO model requires at least \textbf{4 fixed
+variables} beyond the inlet feed state to be fully specified: membrane water
+permeability $A$, salt permeability $B$, permeate pressure, and membrane area.
+All four are fixed here, along with the inlet state variables.
+
+\subsection{Inlet Feed State}
+
+\begin{table}[h!]
+\centering
+\caption{Fixed inlet state variables.}
+\label{tab:inlet_fixed}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{5cm} L{3.5cm} L{5.8cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Variable} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Rationale} \\
+\midrule
+\texttt{flow\_mass\_phase\_comp} \texttt{["Liq","NaCl"]} &
+$\dot{m}_\text{feed} \times 0.035$ \newline $\approx 0.595$\,kg/s &
+Derived from 35\,g/L salinity applied to the fixed 17\,kg/s feed flow.
+Represents standard open-ocean seawater. \\
+\rowcolor{rowgray}
+\texttt{flow\_mass\_phase\_comp} \texttt{["Liq","H\textsubscript{2}O"]} &
+$\dot{m}_\text{feed} \times 0.965$ \newline $\approx 16.4$\,kg/s &
+Remainder of the 17\,kg/s feed flow after salt is accounted for. \\
+\texttt{inlet.pressure[0]} &
+Computed: \newline
+$P = \eta W / \dot{V}$,\newline
+capped at 75\,bar &
+Converts pump shaft power [kW] to hydraulic pressure given a fixed
+volumetric feed flow.  This is the primary swept independent variable:
+more power $\to$ higher pressure $\to$ higher flux $\to$ more permeate. \\
+\rowcolor{rowgray}
+\texttt{inlet.temperature[0]} &
+298.15\,K (25\,°C) &
+Standard reference temperature for RO membrane modelling.  The
+\texttt{ReverseOsmosis0D} model assumes isothermal conditions, so this is a
+fixed boundary condition, not a solved variable. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Membrane and Permeate Parameters}
+
+\begin{table}[h!]
+\centering
+\caption{Fixed membrane and permeate-side parameters (required DOFs).}
+\label{tab:membrane_fixed}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{L{4cm} L{3.5cm} L{6.8cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Variable} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Rationale} \\
+\midrule
+\texttt{area} &
+Swept: \newline 400–1000\,m² &
+One of the 4 required DOFs.  It is the second primary sweep variable,
+representing the total installed membrane surface area of the RO plant. \\
+\rowcolor{rowgray}
+\texttt{A\_comp} &
+$4.2\times10^{-12}$\,m/Pa/s &
+Water permeability coefficient — one of the 4 required DOFs.  This value is
+representative of commercial thin-film composite (TFC) seawater RO membranes
+(e.g.\ Dow SW30).  Appears in the solvent flux equation:
+$J_w = \rho_w A\,(P_f - P_p - \Delta\pi)$. \\
+\texttt{B\_comp} &
+$3.5\times10^{-8}$\,m/s &
+Salt permeability coefficient — one of the 4 required DOFs.  Also
+representative of commercial SWRO membranes.  Appears in the solute flux
+equation: $J_s = B\,(C_f - C_p)$. \\
+\rowcolor{rowgray}
+\texttt{permeate.pressure[0]} &
+101\,325\,Pa \newline (1\,atm) &
+One of the 4 required DOFs.  Permeate exits to a collection manifold at
+atmospheric pressure, which is the standard boundary condition for the
+permeate side of an RO module. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Operating Constants}
+% ============================================================
+
+\begin{longtable}{L{4.5cm} L{3cm} L{7cm}}
+\caption{Module-level operating constants defined in \texttt{run\_watertap\_ro.py}.}
+\label{tab:constants} \\
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Constant} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Rationale} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename~\ref{tab:constants}~(\textit{continued})} \\
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Constant} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Rationale} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{DESIGN\_FEED\_FLOW\_KG\_S} &
+17\,kg/s \newline ($\approx 61$\,m\textsuperscript{3}/h) &
+The feed flow is held \emph{fixed} so that pump shaft power directly and
+uniquely determines the achievable feed pressure via
+$P = \eta\,W/\dot{V}$.  This makes permeate output a smooth,
+monotonically increasing function of available power — essential for
+the surrogate to learn a well-behaved response surface. \\
+\rowcolor{rowgray}
+\texttt{MAX\_FEED\_PRESSURE\_BAR} &
+75\,bar &
+Hard upper limit representing the pressure rating of commercial SWRO
+membranes.  Without this cap, the model could be asked to solve at
+unrealistic pressures where the NaCl property correlations may
+extrapolate poorly and physical assumptions break down. \\
+\texttt{DEFAULT\_PUMP\_EFFICIENCY} &
+0.80 (80\,\%) &
+Typical hydraulic efficiency for a centrifugal high-pressure pump used in
+SWRO systems.  Converts electrical shaft power to hydraulic energy
+actually delivered to the feed stream:
+$W_\text{hydraulic} = \eta\,W_\text{shaft}$. \\
+\rowcolor{rowgray}
+\texttt{DEFAULT\_FEED\_SALINITY} &
+35\,g/L &
+Global average open-ocean seawater salinity.  This is the standard
+reference condition for seawater RO design studies and corresponds to
+approximately 3.5\,wt\% NaCl. \\
+\texttt{DEFAULT\_MIN\_LOAD\_KW} &
+10\,kW &
+Below this power threshold the RO unit is treated as offline and the
+solver is not called (returns zeros).  Prevents solver failures at
+near-zero pressures where the problem becomes numerically ill-conditioned
+and the osmotic pressure of the feed exceeds the available driving force. \\
+\rowcolor{rowgray}
+\texttt{DEFAULT\_NOMINAL\_PRESSURE} &
+50\,bar &
+Nominal design pressure for a reference SWRO system.  Used directly in
+the analytical fallback \texttt{\_ro\_analytical()}; not used in the
+WaterTAP branch since that branch computes pressure from power. \\
+\end{longtable}
+
+% ============================================================
+\section{Summary of Design Philosophy}
+% ============================================================
+
+Table~\ref{tab:summary} summarises the trade-off between physical fidelity and
+solver simplicity for each modelling choice.
+
+\begin{table}[h!]
+\centering
+\caption{Summary of configuration choices and their fidelity trade-offs.}
+\label{tab:summary}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{L{4.5cm} L{2.5cm} C{2cm} L{4.5cm}}
+\toprule
+\rowcolor{headerblue}
+\color{white}\textbf{Feature} &
+\color{white}\textbf{Value} &
+\color{white}\textbf{Fidelity} &
+\color{white}\textbf{Trade-off} \\
+\midrule
+Transport model &
+Solution-diffusion (default) &
+High &
+Physically correct for TFC membranes; SKK not needed for bulk SWRO. \\
+\rowcolor{rowgray}
+Concentration polarization &
+None &
+Reduced &
+Removes 3 extra DOFs; acceptable for system-level surrogate training. \\
+Mass transfer coefficient &
+None &
+Reduced &
+Consistent with CP = none; no dangling variables. \\
+\rowcolor{rowgray}
+Pressure drop &
+None &
+Reduced &
+0D model has no spatial resolution; adds complexity without benefit. \\
+NaCl property pack &
+35\,g/L seawater &
+High &
+Captures osmotic pressure physics essential for RO thermodynamics. \\
+\rowcolor{rowgray}
+Membrane A, B &
+Fixed TFC values &
+High &
+Representative of real commercial membranes; not design variables here. \\
+Steady-state only &
+\texttt{dynamic=False} &
+N/A &
+Required by WaterTAP; appropriate for quasi-static WEC power dispatch. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The overall pattern is: \textbf{maximise simplicity for surrogate training
+speed while preserving the core thermodynamic fidelity} (osmotic pressure via
+the NaCl property pack, membrane permeability $A$ and $B$, and realistic
+operating pressure).  Concentration polarization, pressure drop, and mass
+transfer coefficient are all physically real effects but add degrees of freedom
+and solver complexity that are not needed when the goal is to sweep
+(power, area) $\to$ (permeate, SEC, recovery) across a compact training grid.
+
+\end{document}

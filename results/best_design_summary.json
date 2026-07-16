@@ -3,9 +3,9 @@
   "membrane_area_m2": 1000.0,
   "storage_size_kwh": 0.0,
   "min_load_fraction": 0.3,
-  "specific_energy_kwh_m3": 5.068327381519173,
-  "water_variability_cv": 0.1730876203676677,
-  "uptime_fraction": 1.0,
-  "lcow_usd_m3": 0.5004324738649302,
-  "annual_water_m3": 195367.79179413474
+  "specific_energy_kwh_m3": 7.032859164725548,
+  "water_variability_cv": 0.22153743705058276,
+  "uptime_fraction": 0.9989583333333334,
+  "lcow_usd_m3": 0.6942125910154869,
+  "annual_water_m3": 140893.9353322813
 }
