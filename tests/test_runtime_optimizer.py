@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from watertap_contrib.wec_ro.ro_models.surrogate.ro.run_watertap_ro import (
     run_watertap_ro_single,
@@ -13,6 +14,35 @@ from watertap_contrib.wec_ro.wave_models.surrogate.wave.run_wec_wave import run_
 
 def _artifacts(tmp_path: Path) -> SurrogateArtifacts:
     return SurrogateArtifacts(root=tmp_path / "surrogates")
+
+
+def test_production_ro_routes_exact_envelope_and_preserves_legacy(caplog):
+    artifacts = SurrogateArtifacts(
+        root=Path(__file__).resolve().parents[1] / "data" / "surrogates"
+    )
+    for power, flow in [(108.0, 9.61193234771659), (160.25, 22.89118926422348)]:
+        result, source = artifacts.eval_ro_with_source(power, 700.0)
+        assert source == "watertap_checked_700m2"
+        assert result["permeate_m3_h"] == pytest.approx(flow)
+        assert result["specific_energy_kwh_m3"] == pytest.approx(power / flow)
+
+    for power, area in [(107.9999, 700.0), (160.2501, 700.0), (108.0, 700.0001)]:
+        result, source = artifacts.eval_ro_with_source(power, area)
+        assert source == "legacy_unvalidated"
+        np.testing.assert_allclose(
+            list(result.values()), list(artifacts.eval_legacy_ro(power, area).values())
+        )
+        assert artifacts.ro_cache_key(power, area) != artifacts.ro_cache_key(
+            round(power, 3), round(area, 3)
+        )
+    assert caplog.text.count("unvalidated legacy RBF") == 1
+
+
+def test_invalid_checked_artifact_does_not_fall_back(tmp_path):
+    artifacts = SurrogateArtifacts(root=tmp_path)
+    artifacts.checked_ro_surrogate.write_text('{"format":"unknown"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="Unsupported checked RO surrogate format"):
+        artifacts.eval_ro_with_source(120.0, 700.0)
 
 
 def test_train_artifacts_exist_and_load(tmp_path):

@@ -112,3 +112,19 @@ Step 5: Run the integrated pipeline
     print(f"Permeate: {results['permeate_m3_h']:.2f} m3/hr")
     print(f"SEC: {results['specific_energy_kwh_m3']:.3f} kWh/m3")
     print(f"Annual water: {results['annual_water_m3']:,.0f} m3/year")
+
+Checked surrogate in the runtime
+--------------------------------
+
+The simulation's ``ro-surrogate`` backend uses
+``data/surrogates/ro_checked_700m2.json`` at exactly 700 m² and
+108--160.25 kW, inclusive. It passed 25 independent WaterTAP holdout
+points with a water-equivalent permeate-flow mean absolute error of
+0.0012 m³/h. This checks agreement with WaterTAP, not with field data.
+
+Outside that envelope or in a custom artifact directory without the
+checked file, the runtime keeps the legacy RBF. The
+``ro_surrogate_source`` timeseries column distinguishes
+``watertap_checked_700m2``, ``legacy_unvalidated``, and ``pump_off``.
+Totals that include legacy fallback are not fully validated, and the
+two models can disagree at the boundaries.

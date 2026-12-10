@@ -47,6 +47,8 @@ def simulate_ro_scenario(
     storage_power_kw = max(1.0, design.storage_size_kwh)
     soc_now = coupling_cfg.battery_soc_init
     point_cache: dict[tuple[float, float], dict[str, float]] = {}
+    surrogate_cache: dict[tuple[bool, float, float], tuple[dict[str, float], str]] = {}
+    surrogate_sources: list[str] = []
 
     for i, p_gen_kw in enumerate(p_available_kw):
         discharge_limit_kw = min(
@@ -122,13 +124,14 @@ def simulate_ro_scenario(
                 raise FileNotFoundError(
                     "RO surrogate file not found. Train surrogates first."
                 )
-            production = _ro_production_from_surrogate(
+            production, source = _ro_production_from_surrogate(
                 p_pump_kw=p_command,
                 membrane_area_m2=design.membrane_area_m2,
                 min_load_kw=min_load_kw,
                 artifacts=artifacts,
-                cache=point_cache,
+                cache=surrogate_cache,
             )
+            surrogate_sources.append(source)
         else:
             raise ValueError(f"Unsupported RO backend '{backend}'.")
 
@@ -149,6 +152,8 @@ def simulate_ro_scenario(
     result["recovery"] = recovery
     result["permeate_m3_h"] = water_m3_h
     result["specific_energy_kwh_m3"] = sec_kwh_m3
+    if backend == "ro-surrogate":
+        result["ro_surrogate_source"] = surrogate_sources
 
     total_water = float(np.sum(water_m3_h * dt_hr))
     total_energy = float(np.sum(p_pump_kw * dt_hr))
@@ -239,19 +244,19 @@ def _ro_production_from_surrogate(
     membrane_area_m2: float,
     min_load_kw: float,
     artifacts: SurrogateArtifacts,
-    cache: dict[tuple[float, float], dict[str, float]],
-) -> dict[str, float]:
+    cache: dict[tuple[bool, float, float], tuple[dict[str, float], str]],
+) -> tuple[dict[str, float], str]:
     if p_pump_kw <= 0.0 or p_pump_kw < min_load_kw:
         return {
             "permeate_m3_h": 0.0,
             "specific_energy_kwh_m3": np.inf,
             "pressure_bar": 0.0,
             "recovery": 0.0,
-        }
-    key = (round(p_pump_kw, 3), round(membrane_area_m2, 3))
+        }, "pump_off"
+    key = artifacts.ro_cache_key(p_pump_kw, membrane_area_m2)
     if key in cache:
         return cache[key]
-    output = artifacts.eval_ro(
+    output = artifacts.eval_ro_with_source(
         p_pump_kw=p_pump_kw,
         membrane_area_m2=membrane_area_m2,
     )
