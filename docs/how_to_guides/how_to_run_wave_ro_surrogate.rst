@@ -118,9 +118,10 @@ Checked surrogate in the runtime
 
 The simulation's ``ro-surrogate`` backend uses
 ``data/surrogates/ro_checked_700m2.json`` at exactly 700 m² and
-108--160.25 kW, inclusive. It passed 25 independent WaterTAP holdout
-points with a water-equivalent permeate-flow mean absolute error of
-0.0012 m³/h. This checks agreement with WaterTAP, not with field data.
+107.05--160.25 kW, inclusive. It passed 25 independent WaterTAP holdouts
+in the original range and 21 more below 108 kW. Permeate-flow mean
+absolute errors were 0.0012 and 0.00000684 m³/h, respectively. This checks
+agreement with WaterTAP, not with field data.
 
 Outside that envelope or in a custom artifact directory without the
 checked file, the runtime keeps the legacy RBF. The

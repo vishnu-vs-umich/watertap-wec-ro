@@ -20,13 +20,17 @@ def test_production_ro_routes_exact_envelope_and_preserves_legacy(caplog):
     artifacts = SurrogateArtifacts(
         root=Path(__file__).resolve().parents[1] / "data" / "surrogates"
     )
-    for power, flow in [(108.0, 9.61193234771659), (160.25, 22.89118926422348)]:
+    for power, flow in [
+        (107.05, 9.409495107625082),
+        (108.0, 9.61193234771659),
+        (160.25, 22.89118926422348),
+    ]:
         result, source = artifacts.eval_ro_with_source(power, 700.0)
         assert source == "watertap_checked_700m2"
         assert result["permeate_m3_h"] == pytest.approx(flow)
         assert result["specific_energy_kwh_m3"] == pytest.approx(power / flow)
 
-    for power, area in [(107.9999, 700.0), (160.2501, 700.0), (108.0, 700.0001)]:
+    for power, area in [(107.0499, 700.0), (160.2501, 700.0), (108.0, 700.0001)]:
         result, source = artifacts.eval_ro_with_source(power, area)
         assert source == "legacy_unvalidated"
         np.testing.assert_allclose(

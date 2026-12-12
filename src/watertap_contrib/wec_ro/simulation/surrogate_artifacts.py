@@ -117,11 +117,15 @@ class SurrogateArtifacts:
 
         source = "legacy_unvalidated"
         if p_pump_kw > 0 and source not in self._warnings:
+            domain = (
+                f"{candidate.pump_knots_kw[0]:g}-{candidate.pump_knots_kw[-1]:g} kW "
+                f"at {candidate.membrane_area_m2:g} m2"
+                if candidate is not None else "no checked artifact installed"
+            )
             _logger.warning(
                 "RO surrogate is using the unvalidated legacy RBF "
-                "(first fallback: %.6g kW, %.6g m2; checked domain: 108-160.25 kW "
-                "at 700 m2, when the checked artifact is installed).",
-                p_pump_kw, membrane_area_m2,
+                "(first fallback: %.6g kW, %.6g m2; checked domain: %s).",
+                p_pump_kw, membrane_area_m2, domain,
             )
             self._warnings.add(source)
         return self.eval_legacy_ro(p_pump_kw, membrane_area_m2), source

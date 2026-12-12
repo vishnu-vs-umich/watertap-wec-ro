@@ -40,7 +40,7 @@ class ROCandidate:
         if (
             candidate.membrane_area_m2 != 700.0
             or len(knots) < 2
-            or knots[0] != 108.0
+            or knots[0] not in (107.05, 108.0)
             or knots[-1] != 160.25
             or not np.all(np.isfinite(knots))
             or not np.all(np.diff(knots) > 0)
