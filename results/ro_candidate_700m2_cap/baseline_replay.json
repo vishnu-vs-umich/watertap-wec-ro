@@ -1,0 +1,88 @@
+{
+  "trace_sha256": "921b7ef0225eea03aa81c70a782805bd148b40d466e61e9cb190112cc201c302",
+  "interval_convention": "Left sample applies until next timestamp.",
+  "comparisons": [
+    {
+      "candidate_sha256": "a31f6e35a5e62ba23297109d150e64c658168655aa62cb89826934222e8c819b",
+      "candidate_power_range_kw": [
+        108.0,
+        159.375
+      ],
+      "membrane_area_m2": 700.0,
+      "coverage": {
+        "pump_off": {
+          "seconds": 187.44000000000057,
+          "shaft_kwh": 0.0
+        },
+        "below_range": {
+          "seconds": 208.5199999999996,
+          "shaft_kwh": 3.316470206588611
+        },
+        "in_range": {
+          "seconds": 57.6399999999998,
+          "shaft_kwh": 2.116352377890549
+        },
+        "above_range": {
+          "seconds": 146.42000000000002,
+          "shaft_kwh": 6.507504010693888
+        }
+      },
+      "run_time_fraction_supported": 0.0960634645511813,
+      "pump_on_time_fraction_supported": 0.13970623879005256,
+      "pump_on_energy_fraction_supported": 0.1772440947089418,
+      "in_range_only": {
+        "candidate": {
+          "water_equivalent_subtotal_m3": 0.24903861985612974,
+          "shaft_energy_per_water_kwh_m3": 8.49808908800238,
+          "mean_ro_inlet_pressure_bar": 62.20246201907174
+        },
+        "production": {
+          "water_equivalent_subtotal_m3": 0.20032668532855824,
+          "shaft_energy_per_water_kwh_m3": 10.564505544628235,
+          "mean_ro_inlet_pressure_bar": 48.67314834096898
+        }
+      }
+    },
+    {
+      "candidate_sha256": "6d0877b969b2fa8c79d535ecec5b00273cc4047f029cc0b953668ad975512b18",
+      "candidate_power_range_kw": [
+        108.0,
+        160.25
+      ],
+      "membrane_area_m2": 700.0,
+      "coverage": {
+        "pump_off": {
+          "seconds": 187.44000000000057,
+          "shaft_kwh": 0.0
+        },
+        "below_range": {
+          "seconds": 208.5199999999996,
+          "shaft_kwh": 3.316470206588611
+        },
+        "in_range": {
+          "seconds": 204.05999999999983,
+          "shaft_kwh": 8.62385638858444
+        },
+        "above_range": {
+          "seconds": 0.0,
+          "shaft_kwh": 0.0
+        }
+      },
+      "run_time_fraction_supported": 0.3400886637112094,
+      "pump_on_time_fraction_supported": 0.49459498763876125,
+      "pump_on_energy_fraction_supported": 0.7222462735709997,
+      "in_range_only": {
+        "candidate": {
+          "water_equivalent_subtotal_m3": 1.1800741565415724,
+          "shaft_energy_per_water_kwh_m3": 7.307893610566187,
+          "mean_ro_inlet_pressure_bar": 71.38513138674553
+        },
+        "production": {
+          "water_equivalent_subtotal_m3": 1.0136460680014694,
+          "shaft_energy_per_water_kwh_m3": 8.50775893166286,
+          "mean_ro_inlet_pressure_bar": 62.26113763523675
+        }
+      }
+    }
+  ]
+}

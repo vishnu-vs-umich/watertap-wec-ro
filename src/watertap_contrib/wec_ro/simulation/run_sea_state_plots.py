@@ -331,7 +331,12 @@ def main() -> None:
     print(f"Wrote {len(history)} rows to {history_path}")
 
     grid = build_response_grid(
-        artifacts, pump_size_kw, membrane_area_m2, coupling_cfg
+        artifacts,
+        pump_size_kw,
+        membrane_area_m2,
+        coupling_cfg,
+        hs_values=history["hs_m"],
+        tp_values=history["tp_s"],
     )
     out = plot_sea_states(
         grid, history, Path(args.output), pump_size_kw, membrane_area_m2

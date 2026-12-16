@@ -1,0 +1,12 @@
+{
+  "models": "ReverseOsmosis0D; only listed outlet flux and water-recovery lower bounds differ",
+  "base_conditions": "700 m2, 17 kg/s, 35 g/L nominal salinity, 298.15 K, pump efficiency 0.8, permeate pressure 101325 Pa",
+  "solver_options": {
+    "tol": 1e-10,
+    "constr_viol_tol": 1e-12,
+    "max_iter": 2000
+  },
+  "strategy": "Initialize first point, then directly solve from last point accepted by optimal termination and local water/salt flux residual checks.",
+  "constraint_scan": "Pyomo absolute violation scan at 1e-7 in each constraint or variable's stored units; complementary only, not a dimensionless universal tolerance.",
+  "warning": "Diagnostic modified bounds are not established physical limits; unsolved points are unknown, not zero production."
+}

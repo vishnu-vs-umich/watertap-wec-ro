@@ -1,0 +1,61 @@
+{
+  "scope": "Fresh 700 m2 WaterTAP 0D solves on the assumed curve; no hardware validation",
+  "replay_summary_sha256": "905810ce2d947c2d0f265fc1de1a50bc1338e6da06b58a62ed536c848247aa1e",
+  "valve_tolerance_bar": 2.0,
+  "bands": {
+    "20_to_below_32_kw": {
+      "checked_kw": [
+        28.0,
+        29.0,
+        30.0
+      ],
+      "unresolved_kw": [
+        20.0,
+        22.0,
+        25.0
+      ],
+      "valve_consistent_kw": [
+        28.0,
+        29.0,
+        30.0
+      ]
+    },
+    "32_to_50_kw": {
+      "checked_kw": [
+        32.0,
+        34.0,
+        36.0,
+        37.0,
+        38.0,
+        39.0,
+        40.0,
+        42.0,
+        45.0
+      ],
+      "unresolved_kw": [
+        48.0,
+        50.0
+      ],
+      "valve_consistent_kw": [
+        32.0,
+        34.0,
+        36.0,
+        37.0,
+        38.0,
+        39.0,
+        40.0,
+        42.0,
+        45.0
+      ]
+    },
+    "160_kw_anchor": {
+      "checked_kw": [
+        160.0
+      ],
+      "unresolved_kw": [],
+      "valve_consistent_kw": [
+        160.0
+      ]
+    }
+  }
+}

@@ -100,12 +100,32 @@ def build_response_grid(
     pump_size_kw: float,
     membrane_area_m2: float,
     coupling_cfg: CouplingConfig,
+    hs_values: np.ndarray | pd.Series | list[float] | None = None,
+    tp_values: np.ndarray | pd.Series | list[float] | None = None,
     hs_range: tuple[float, float] = (0.4, 3.7),
     tp_range: tuple[float, float] = (4.8, 11.4),
     n_hs: int = 25,
     n_tp: int = 25,
 ) -> dict[str, np.ndarray]:
-    """Sweep an Hs x Tp grid through the surrogate chain for the heatmaps."""
+    """Sweep an Hs x Tp grid through the surrogate chain for the heatmaps.
+
+    When sea-state values are provided, bounds are taken from those states to
+    reduce extrapolation. The mesh is always at least 20 x 20.
+    """
+    if hs_values is not None:
+        hs_vals = np.asarray(hs_values, dtype=float)
+        hs_range = (float(np.min(hs_vals)), float(np.max(hs_vals)))
+    if tp_values is not None:
+        tp_vals = np.asarray(tp_values, dtype=float)
+        tp_range = (float(np.min(tp_vals)), float(np.max(tp_vals)))
+
+    if hs_range[0] == hs_range[1]:
+        hs_range = (hs_range[0] - 0.05, hs_range[1] + 0.05)
+    if tp_range[0] == tp_range[1]:
+        tp_range = (tp_range[0] - 0.05, tp_range[1] + 0.05)
+
+    n_hs = max(20, int(n_hs))
+    n_tp = max(20, int(n_tp))
     hs_axis = np.linspace(hs_range[0], hs_range[1], n_hs)
     tp_axis = np.linspace(tp_range[0], tp_range[1], n_tp)
     power = np.zeros((n_hs, n_tp))
@@ -138,6 +158,7 @@ def plot_sea_states(
     output_path: Path,
     pump_size_kw: float,
     membrane_area_m2: float,
+    marker_data: pd.DataFrame | None = None,
 ) -> Path:
     import matplotlib
 
@@ -154,7 +175,8 @@ def plot_sea_states(
         (axes[1], grid["water"], "RO water output [m3/h]", "YlGnBu", "water_m3_h", ".2f"),
     ]
 
-    run_labels = list(dict.fromkeys(history["run_label"].tolist()))
+    marker_rows = marker_data if marker_data is not None else history
+    run_labels = list(dict.fromkeys(marker_rows["run_label"].tolist()))
     marker_cycle = ["o", "s", "^", "D", "v", "P", "X", "*"]
     color_cycle = plt.get_cmap("tab10").colors
     run_colors = {
@@ -173,7 +195,7 @@ def plot_sea_states(
         ax.set_ylim(hs_axis[0], hs_axis[-1])
 
         for k, label in enumerate(run_labels):
-            sub = history[history["run_label"] == label]
+            sub = marker_rows[marker_rows["run_label"] == label]
             weights = sub["weight"].to_numpy(dtype=float)
             sizes = 80.0 + 400.0 * (weights / max(weights.max(), 1e-9))
             ax.scatter(
@@ -189,7 +211,7 @@ def plot_sea_states(
                 zorder=5,
                 clip_on=False,
             )
-        for _, row in history.iterrows():
+        for _, row in marker_rows.iterrows():
             ax.annotate(
                 f"{row[annot_col]:{annot_fmt}}",
                 (row["tp_s"], row["hs_m"]),
@@ -288,10 +310,12 @@ def main() -> None:
     pump_size_kw, membrane_area_m2 = _load_design(Path(args.design_summary))
     history_path = Path(args.history)
 
+    marker_rows: pd.DataFrame
     if args.history_only:
         if not history_path.exists():
             raise SystemExit(f"No history file at {history_path}; run without --history-only first.")
         history = pd.read_csv(history_path)
+        marker_rows = history
     else:
         if Path(args.sea_states_file).exists():
             sea_states = load_sea_states(args.sea_states_file)
@@ -321,12 +345,25 @@ def main() -> None:
             )
         new_rows = pd.DataFrame(rows, columns=HISTORY_COLUMNS)
         history = append_history(history_path, new_rows)
+        marker_rows = new_rows
         print(f"Appended {len(new_rows)} sea states under run '{run_label}' to {history_path}")
 
     grid = build_response_grid(
-        artifacts, pump_size_kw, membrane_area_m2, coupling_cfg
+        artifacts,
+        pump_size_kw,
+        membrane_area_m2,
+        coupling_cfg,
+        hs_values=marker_rows["hs_m"],
+        tp_values=marker_rows["tp_s"],
     )
-    out = plot_sea_states(grid, history, Path(args.output), pump_size_kw, membrane_area_m2)
+    out = plot_sea_states(
+        grid,
+        history,
+        Path(args.output),
+        pump_size_kw,
+        membrane_area_m2,
+        marker_data=marker_rows,
+    )
     print(f"Saved figure to {out}")
 
 

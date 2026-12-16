@@ -118,14 +118,16 @@ Checked surrogate in the runtime
 
 The simulation's ``ro-surrogate`` backend uses
 ``data/surrogates/ro_checked_700m2.json`` at exactly 700 m² and
-107.05--160.25 kW, inclusive. It passed 25 independent WaterTAP holdouts
-in the original range and 21 more below 108 kW. Permeate-flow mean
-absolute errors were 0.0012 and 0.00000684 m³/h, respectively. This checks
-agreement with WaterTAP, not with field data.
+20--160 kW, inclusive. The coupled pump and fixed-valve curve passed
+70 independent WaterTAP holdouts, with a water-equivalent permeate-flow
+mean absolute error of 0.000825 m³/h. This checks agreement with WaterTAP
+for the assumed setup, not with field data.
 
 Outside that envelope or in a custom artifact directory without the
 checked file, the runtime keeps the legacy RBF. The
 ``ro_surrogate_source`` timeseries column distinguishes
-``watertap_checked_700m2``, ``legacy_unvalidated``, and ``pump_off``.
+``watertap_coupled_700m2``, ``legacy_unvalidated``, and ``pump_off``.
+Custom directories with the prior fixed-feed checked artifact retain
+its original bounds and report ``watertap_checked_700m2``.
 Totals that include legacy fallback are not fully validated, and the
 two models can disagree at the boundaries.

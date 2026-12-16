@@ -1,0 +1,22 @@
+{
+  "setup_summary_sha256": "905810ce2d947c2d0f265fc1de1a50bc1338e6da06b58a62ed536c848247aa1e",
+  "scope": "Coupled WaterTAP 0D reference, assumed fixed hardware",
+  "setup": {
+    "nominal_feed_m3_h": 59.91424040099464,
+    "nominal_feed_kg_s": 17.0,
+    "nominal_inlet_bar_abs": 75.0,
+    "pump_efficiency": 0.7695937371507449,
+    "valve_coefficient": 0.03970134954356354,
+    "channel_coefficient": 0.00846497239619526,
+    "permeance": 0.637895459298342
+  },
+  "outlet_water_flux_floor_kg_m2_s": 0.0001,
+  "checked": 68,
+  "total": 71,
+  "unresolved_kw": [
+    24.0,
+    22.0,
+    20.0
+  ],
+  "offline_candidate_validation": null
+}

@@ -1,0 +1,460 @@
+p_pump_kw,membrane_area_m2,input_source,input_row,input_region,training_data_pair,point_independent_of_training_data,feed_pressure_bar,permeate_pressure_bar,feed_mass_flow_kg_s,feed_salinity_g_per_l,feed_temperature_K,pump_efficiency,initialization_strategy,warm_start_source_pump_kw,initialization_status,solver_status,termination_condition,failure_stage,error_type,error_message,error_traceback,solver_message,permeate_m3_h,pressure_bar,recovery,specific_energy_kwh_m3,feed_outlet_pressure_bar,feed_inlet_pressure_bar,permeate_inlet_pressure_bar,permeate_outlet_pressure_bar,feed_interface_osmotic_pressure_x0_bar,feed_interface_osmotic_pressure_x1_bar,permeate_osmotic_pressure_x0_bar,permeate_osmotic_pressure_x1_bar,hydraulic_pressure_difference_x0_bar,hydraulic_pressure_difference_x1_bar,net_driving_pressure_x0_bar,net_driving_pressure_x1_bar,water_tap_status,surrogate_status,surrogate_permeate_m3_h,surrogate_specific_energy_kwh_m3,surrogate_pressure_bar,surrogate_recovery,surrogate_production_class,watertap_production_class,surrogate_permeate_m3_h_signed_error,surrogate_permeate_m3_h_absolute_error,surrogate_pressure_bar_signed_error,surrogate_pressure_bar_absolute_error,surrogate_recovery_signed_error,surrogate_recovery_absolute_error,surrogate_specific_energy_kwh_m3_signed_error,surrogate_specific_energy_kwh_m3_absolute_error,production_class_agreement,meaningful_false_positive
+0.0,700.0,intentional_pump_off,,pump_off,False,True,,,,,,,,,not_run,not_run,not_run,,,Pump power is below configured minimum load; no solve run.,,,,,,,,,,,,,,,,,,,intentional_pump_off,not_evaluated_pump_off,,,,,pump_off,pump_off,,,,,,,,,,
+20.0,700.0,default_validation_grid,,extrapolation,False,True,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.37305722548772524,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+22.0,700.0,default_validation_grid,,extrapolation,False,True,10.352941176470589,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0001696379439032939,,0.4375678993534207,2.8353839620623705e-06,negligible,unknown_due_to_failure,,,,,,,,,,
+24.0,700.0,default_validation_grid,,extrapolation,False,True,11.294117647058822,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.024109618468154796,,0.45790194169436915,0.00040445471976546224,production,unknown_due_to_failure,,,,,,,,,,
+26.0,700.0,default_validation_grid,,extrapolation,False,True,12.235294117647058,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.03866331823351483,,0.42896676998306627,0.000648610183084955,production,unknown_due_to_failure,,,,,,,,,,
+28.0,700.0,default_validation_grid,,extrapolation,False,True,13.176470588235293,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0424273393650955,,0.34952972548844136,0.0007117581781950122,production,unknown_due_to_failure,,,,,,,,,,
+30.0,700.0,default_validation_grid,,in_training_bounds,False,True,14.117647058823527,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.03489377777031233,,0.2228858184349175,0.0005853778719950428,production,unknown_due_to_failure,,,,,,,,,,
+32.0,700.0,default_validation_grid,,in_training_bounds,False,True,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.016610164156697,,0.0571477583941854,0.0002786543855985804,production,unknown_due_to_failure,,,,,,,,,,
+34.0,700.0,default_validation_grid,,in_training_bounds,False,True,16.0,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+36.0,700.0,default_validation_grid,,in_training_bounds,False,True,16.941176470588236,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+38.0,700.0,default_validation_grid,,in_training_bounds,False,True,17.88235294117647,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+40.0,700.0,default_validation_grid,,in_training_bounds,False,True,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+42.0,700.0,default_validation_grid,,in_training_bounds,False,True,19.76470588235294,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+44.0,700.0,default_validation_grid,,in_training_bounds,False,True,20.705882352941178,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+46.0,700.0,default_validation_grid,,in_training_bounds,False,True,21.647058823529413,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+48.0,700.0,default_validation_grid,,in_training_bounds,False,True,22.588235294117645,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+50.0,700.0,default_validation_grid,,in_training_bounds,False,True,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+52.0,700.0,default_validation_grid,,in_training_bounds,False,True,24.470588235294116,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+54.0,700.0,default_validation_grid,,in_training_bounds,False,True,25.41176470588235,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+56.0,700.0,default_validation_grid,,in_training_bounds,False,True,26.352941176470587,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.008244947522048365,,0.17697697475828056,0.00013831545043471193,negligible,unknown_due_to_failure,,,,,,,,,,
+58.0,700.0,default_validation_grid,,in_training_bounds,False,True,27.29411764705882,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.05962647579879962,,0.3992084000839724,0.0010002959722394933,production,unknown_due_to_failure,,,,,,,,,,
+60.0,700.0,default_validation_grid,,in_training_bounds,False,True,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.10136765870194873,,0.5539266958106803,0.001700551026844851,production,unknown_due_to_failure,,,,,,,,,,
+70.0,700.0,default_validation_grid,,in_training_bounds,False,True,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+80.0,700.0,default_validation_grid,,in_training_bounds,False,True,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+90.0,700.0,default_validation_grid,,in_training_bounds,False,True,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.07590461925817725,,0.9598351509677028,0.001273201320584164,production,unknown_due_to_failure,,,,,,,,,,
+100.0,700.0,default_validation_grid,,in_training_bounds,False,True,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,2.0345473980654116,,10.11830202588564,0.03413143761479533,production,unknown_due_to_failure,,,,,,,,,,
+105.0,700.0,default_validation_grid,,in_training_bounds,False,True,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,3.2734826135696085,,15.41742360042575,0.0549156531312115,production,unknown_due_to_failure,,,,,,,,,,
+106.0,700.0,default_validation_grid,,in_training_bounds,False,True,49.882352941176464,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,3.5333565127401325,,16.496337924290174,0.05927522719323022,production,unknown_due_to_failure,,,,,,,,,,
+106.8,700.0,default_validation_grid,,in_training_bounds,False,True,50.25882352941176,1.01325,17.0,35.0,298.15,0.8,warm_start,106.9,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 285, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,initialization_failure,evaluated,3.7446339203518884,,17.36695508894599,0.06281954895881914,production,unknown_due_to_failure,,,,,,,,,,
+106.9,700.0,default_validation_grid,,in_training_bounds,False,True,50.305882352941175,1.01325,17.0,35.0,298.15,0.8,warm_start,107.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.377221131579521,50.305882352941175,0.15730986835584945,11.399965778773687,26.61885890687311,50.305882352941175,1.01325,1.01325,31.95863870092302,34.01134936593374,0.14752635763905952,8.64383710014494,49.292632352941176,25.605608906873112,17.481520009657213,0.23809664108431505,successful_production,evaluated,3.7712729588957496,,17.47634625528799,0.06326643619928336,production,production,-5.605948172683771,5.605948172683771,-32.82953609765319,32.82953609765319,-0.09404343215656609,0.09404343215656609,,,True,False
+107.0,700.0,default_validation_grid,,in_training_bounds,False,True,50.35294117647058,1.01325,17.0,35.0,298.15,0.8,warm_start,108.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.3988490492272,50.35294117647058,0.1576726722128517,11.38437264388216,26.672770176452854,50.35294117647058,1.01325,1.01325,31.964511322837886,34.026434364820894,0.14721011672132284,8.605009949731489,49.33969117647058,25.659520176452855,17.522389970354016,0.23809576136345,successful_production,evaluated,3.7979653769779538,,17.58587523050573,0.06371421876008397,production,production,-5.600883672249246,5.600883672249246,-32.767065945964845,32.767065945964845,-0.09395845345276772,0.09395845345276772,,,True,False
+108.0,700.0,default_validation_grid,,in_training_bounds,False,True,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,warm_start,109.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.61193234771354,50.8235294117647,0.16124714823916672,11.23603413893053,27.21075536954353,50.8235294117647,1.01325,1.01325,32.0451686336911,34.179186485512325,0.14439536150565604,8.235312443724267,49.810279411764704,26.19750536954353,17.90950613957926,0.2536313277554747,successful_production,evaluated,4.068000639977908,,18.68963625937535,0.06824422600004944,production,production,-5.543931707735632,5.543931707735632,-32.13389315238935,32.13389315238935,-0.09300292223911728,0.09300292223911728,,,True,False
+109.0,700.0,default_validation_grid,,in_training_bounds,False,True,51.294117647058826,1.01325,17.0,35.0,298.15,0.8,warm_start,110.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.825680361608246,51.294117647058826,0.16483277541779412,11.093379388352005,27.748734072700824,51.294117647058826,1.01325,1.01325,32.12629430795802,34.334166080563826,0.14170377983060556,7.869450167858732,50.28086764705883,26.735484072700824,18.296277118931414,0.270768159995729,successful_production,evaluated,4.34429739613274,,19.811831084318154,0.07287925729471433,production,production,-5.481382965475506,5.481382965475506,-31.482286562740672,31.482286562740672,-0.0919535181230798,0.0919535181230798,,,True,False
+110.0,700.0,default_validation_grid,,in_training_bounds,False,True,51.764705882352935,1.01325,17.0,35.0,298.15,0.8,warm_start,111.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.04018172963328,51.764705882352935,0.16843103933686132,10.95597698947405,28.28673196539761,51.764705882352935,1.01325,1.01325,32.20761665925264,34.49146188396234,0.13912453407732192,7.507392823581532,50.751455882352936,27.27348196539761,18.682963757177617,0.28941290501680683,successful_production,evaluated,4.6277943419532175,,20.957073336150657,0.07763505924697234,production,production,-5.412387387680063,5.412387387680063,-30.807632546202278,30.807632546202278,-0.09079598008988898,0.09079598008988898,,,True,False
+111.0,700.0,default_validation_grid,,in_training_bounds,False,True,52.23529411764706,1.01325,17.0,35.0,298.15,0.8,warm_start,112.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.255530582601715,52.23529411764706,0.17204351894552716,10.823428305923937,28.824776176801276,52.23529411764706,1.01325,1.01325,32.28913489786478,34.6512286397879,0.1366508250331318,7.149451909104165,51.22204411764706,27.811526176801276,19.06956004481541,0.3097494461175394,successful_production,evaluated,4.9194886095871855,,22.130153877707603,0.08252835899550735,production,production,-5.336041973014529,5.336041973014529,-30.105140239939455,30.105140239939455,-0.08951515995001981,0.08951515995001981,,,True,False
+112.0,700.0,default_validation_grid,,in_training_bounds,False,True,52.705882352941174,1.01325,17.0,35.0,298.15,0.8,warm_start,113.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.471835447410118,52.705882352941174,0.1756720346729303,10.695355228075103,29.36289792752948,52.705882352941174,1.01325,1.01325,32.37084831791337,34.813643020305626,0.13427638872252604,6.7959835114485605,51.692632352941175,28.34964792752948,19.45606042375033,0.3319884186724167,successful_production,evaluated,5.22038710300586,,23.335801783678146,0.08757604785376474,production,production,-5.251448344404258,5.251448344404258,-29.370080569263028,29.370080569263028,-0.08809598681916556,0.08809598681916556,,,True,False
+113.0,700.0,default_validation_grid,,in_training_bounds,False,True,53.17647058823529,1.01325,17.0,35.0,298.15,0.8,warm_start,114.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.689221284661473,53.17647058823529,0.17931868260726894,10.57139682964087,29.901133084192196,53.17647058823529,1.01325,1.01325,32.45275628929616,34.97890703127176,0.131995445012054,6.447395050939183,52.16322058823529,28.887883084192197,19.84245974395118,0.3563711038596189,successful_production,evaluated,5.531456092129179,,24.578441031641283,0.09279433571909217,production,production,-5.157765192532294,5.157765192532294,-28.598029556594007,28.598029556594007,-0.08652434688817677,0.08652434688817677,,,True,False
+114.0,700.0,default_validation_grid,,in_training_bounds,False,True,53.647058823529406,1.01325,17.0,35.0,298.15,0.8,warm_start,115.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.907831691596535,53.647058823529406,0.18298587144775968,10.451206364673407,30.43952275078657,53.647058823529406,1.01325,1.01325,32.53485825054454,35.14725180527615,0.12980265199744423,6.104152684375993,52.63380882352941,29.42627275078657,20.228753224982313,0.38317362988641435,successful_production,evaluated,5.853570901154111,,25.86195156602773,0.09819790705661571,production,production,-5.054260790442424,5.054260790442424,-27.785107257501675,27.785107257501675,-0.08478796439114397,0.08478796439114397,,,True,False
+115.0,700.0,default_validation_grid,,in_training_bounds,False,True,54.11764705882353,1.01325,17.0,35.0,298.15,0.8,warm_start,130.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,11.1278311854094,54.11764705882353,0.18667636080495167,10.334448652562756,30.97811386896178,54.11764705882353,1.01325,1.01325,32.61715370246757,35.31894170897245,0.12769306543155903,5.766789160871306,53.10439705882353,29.964863868961782,20.61493642178752,0.4127113208606339,successful_production,evaluated,6.187467541125341,,27.18944334500344,0.10379910949355967,production,production,-4.9403636442840595,4.9403636442840595,-26.92820371382009,26.92820371382009,-0.08287725131139201,0.08287725131139201,,,True,False
+130.0,700.0,default_validation_grid,,in_training_bounds,False,True,61.17647058823529,1.01325,17.0,35.0,298.15,0.8,warm_start,145.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,14.759135855279608,61.17647058823529,0.24759112823558072,8.80810375856095,39.126141205677676,61.17647058823529,1.01325,1.01325,33.87460292366791,38.58302844630109,0.10355335469195735,1.9674897574177574,60.16322058823529,38.11289120567768,26.392171019259337,1.4973525167943436,successful_production,evaluated,12.365775843712543,,50.77303885530563,0.20744108771607134,production,production,-2.393360011567065,2.393360011567065,-10.403431732929661,10.403431732929661,-0.04015004051950938,0.04015004051950938,,,True,False
+145.0,700.0,default_validation_grid,,in_training_bounds,False,True,68.23529411764706,1.01325,17.0,35.0,298.15,0.8,warm_start,160.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,18.988793587133973,68.23529411764706,0.3185426390976955,7.636082794551311,47.374633791682335,68.23529411764706,1.01325,1.01325,35.175029352384804,43.52558757037378,0.08825025189569091,0.9110128112953657,67.22204411764706,46.361383791682336,32.13526501715795,3.7468090326039203,successful_production,evaluated,17.25376982698374,,64.05976094586508,0.2894372462294724,production,production,-1.7350237601502343,1.7350237601502343,-4.175533171781979,4.175533171781979,-0.029105392868223057,0.029105392868223057,,,True,False
+160.0,700.0,default_validation_grid,,in_training_bounds,False,True,75.0,1.01325,17.0,35.0,298.15,0.8,warm_start,175.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,22.89118926422349,75.0,0.3840044678797303,6.989588795636017,55.16163019487323,75.0,1.01325,1.01325,36.46186639745491,49.17815483516818,0.07810795335609622,0.6829986252544846,73.98675,54.14838019487323,37.602991555901184,5.6532239849595385,successful_production,evaluated,19.997123155311975,,67.61062743042292,0.3354561996318427,production,production,-2.8940661089115167,2.8940661089115167,-7.389372569577077,7.389372569577077,-0.048548268247887605,0.048548268247887605,,,True,False
+175.0,700.0,default_validation_grid,,in_training_bounds,False,True,75.0,1.01325,17.0,35.0,298.15,0.8,cold_start,,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,22.89118926422348,75.0,0.3840044678797302,7.644862745226897,55.16163019487323,75.0,1.01325,1.01325,36.46186639745492,49.17815483516818,0.07810795335609624,0.6829986252544844,73.98675,54.14838019487323,37.60299155590118,5.6532239849595385,successful_production,evaluated,20.24367114971483,,68.21074381353691,0.33959202018124734,production,production,-2.6475181145086495,2.6475181145086495,-6.789256186463092,6.789256186463092,-0.04441244769848285,0.04441244769848285,,,True,False

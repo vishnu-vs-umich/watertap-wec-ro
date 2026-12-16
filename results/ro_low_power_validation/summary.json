@@ -1,0 +1,22 @@
+{
+  "membrane_area_m2": 700.0,
+  "reference": "WaterTAP 0D, original bounds and fixed design feed",
+  "scope": "sampled pump-on inputs from 20 kW to below 108 kW",
+  "sample_count": 32,
+  "anchor_passed": true,
+  "checked_count": 7,
+  "unresolved_count": 25,
+  "lowest_checked_power_kw": 107.025,
+  "water_tap_status_counts": {
+    "initialization_failure": 24,
+    "successful_production": 7,
+    "solver_failure": 1
+  },
+  "legacy_artifact_sha256": "89ae992e3013f176ba73406ee944d070d6db5ba6ea0e8624c7630de78603f04c",
+  "checked_artifact_sha256": "6d0877b969b2fa8c79d535ecec5b00273cc4047f029cc0b953668ad975512b18",
+  "permeate_mae_m3_h": 5.576243643249012,
+  "positive_flow_pass_count": 0,
+  "pressure_mae_bar": 32.4907421194684,
+  "pressure_p95_bar": 32.746731882482074,
+  "sampled_range_passed": false
+}

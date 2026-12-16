@@ -1,0 +1,25 @@
+{
+  "training_checked": 36,
+  "training_total": 42,
+  "holdout_checked": 56,
+  "holdout_total": 60,
+  "released_cells": 24,
+  "total_cells": 30,
+  "released_holdout_mae": {
+    "permeate_water_equivalent_m3_h": 0.01144508589978068,
+    "permeate_solution_m3_h": 0.0115024955571733,
+    "retentate_pressure_bar_abs": 0.009105218198307044
+  },
+  "nominal_power_proxy_bands_kw": {
+    "20-32": {
+      "reserved": 30,
+      "reference_checked": 26,
+      "inside_released_cells": 20
+    },
+    "32-50": {
+      "reserved": 24,
+      "reference_checked": 24,
+      "inside_released_cells": 22
+    }
+  }
+}

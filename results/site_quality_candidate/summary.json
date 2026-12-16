@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "holdout_count": 32,
+  "max_quality_error_mg_l": 3.428506915688615,
+  "max_permeate_error_m3_h": 0.07106846044361959,
+  "max_pressure_error_bar": 0.03503199569293258,
+  "max_net_driving_pressure_error_bar": 0.12816361483482286,
+  "scope": "700 m2, fixed-coefficient NaCl WaterTAP 0D; simulated conditions only"
+}

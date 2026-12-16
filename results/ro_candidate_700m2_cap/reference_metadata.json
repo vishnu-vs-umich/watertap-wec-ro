@@ -1,0 +1,89 @@
+{
+  "model": "WaterTAP ReverseOsmosis0D, original bounds",
+  "package_versions": {
+    "watertap": "1.4.0",
+    "idaes-pse": "2.8.0",
+    "pyomo": "6.9.2"
+  },
+  "membrane_area_m2": 700.0,
+  "pump_powers_kw": {
+    "training": [
+      108.0,
+      110.44642857142857,
+      112.89285714285714,
+      115.33928571428572,
+      117.78571428571429,
+      120.23214285714286,
+      122.67857142857143,
+      125.125,
+      127.57142857142857,
+      130.01785714285714,
+      132.46428571428572,
+      134.91071428571428,
+      137.35714285714286,
+      139.80357142857144,
+      142.25,
+      144.69642857142858,
+      147.14285714285714,
+      149.58928571428572,
+      152.03571428571428,
+      154.48214285714286,
+      156.92857142857144,
+      159.375,
+      160.25
+    ],
+    "holdout": [
+      108.25,
+      109.22321428571429,
+      111.66964285714286,
+      114.11607142857143,
+      116.5625,
+      119.00892857142857,
+      121.45535714285714,
+      123.90178571428572,
+      126.34821428571429,
+      128.79464285714286,
+      131.24107142857144,
+      133.6875,
+      136.13392857142858,
+      138.58035714285714,
+      141.02678571428572,
+      143.47321428571428,
+      145.91964285714286,
+      148.36607142857144,
+      150.8125,
+      153.25892857142858,
+      155.70535714285714,
+      158.15178571428572,
+      159.5,
+      159.75,
+      160.0
+    ]
+  },
+  "solver": "WaterTAP default IPOPT wrapper",
+  "solver_options": {
+    "tol": 1e-10,
+    "constr_viol_tol": 1e-12,
+    "max_iter": 2000
+  },
+  "continuation": "Independent descending sweeps; each starts cold. A failed continuation solve is retried once from cold initialization at the same tolerances.",
+  "reference_checks": {
+    "flux_residual_absolute_kg_m2_s": 1e-12,
+    "flux_residual_relative": 0.01,
+    "constraint_and_bound_scan_absolute_in_stored_units": 1e-07
+  },
+  "transport": {
+    "water_permeability_m_pa_s": 4.2e-12,
+    "salt_permeability_m_s": 3.5e-08,
+    "channel_height_m": 0.0007,
+    "spacer_porosity": 0.97,
+    "membrane_length_m": 20.0,
+    "concentration_polarization_mass_transfer_pressure_drop": "calculated"
+  },
+  "flow_definitions": {
+    "permeate_m3_h": "H2O mass flow times 3.6, matching existing runtime units",
+    "permeate_volume_m3_h": "True mixed-permeate volumetric flow; used for recovery",
+    "specific_energy_kwh_m3": "Shaft kW divided by H2O-equivalent m3/h"
+  },
+  "product_quality": "NaCl report only; no product-quality approval."
+}

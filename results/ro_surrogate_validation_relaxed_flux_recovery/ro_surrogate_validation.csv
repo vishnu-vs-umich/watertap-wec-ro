@@ -1,0 +1,371 @@
+p_pump_kw,membrane_area_m2,input_source,input_row,outlet_flux_bound_mode,water_recovery_bound_mode,input_region,training_data_pair,point_independent_of_training_data,feed_pressure_bar,permeate_pressure_bar,feed_mass_flow_kg_s,feed_salinity_g_per_l,feed_temperature_K,pump_efficiency,outlet_water_flux_lower_bound_kg_m2_s,water_mass_recovery_lower_bound,initialization_strategy,warm_start_source_pump_kw,initialization_status,solver_status,termination_condition,failure_stage,error_type,error_message,error_traceback,solver_message,permeate_m3_h,pressure_bar,recovery,product_nacl_mg_l,product_quality_status,flux_residual_check_status,flux_residual_failed_equations,water_flux_x0_kg_m2_s,water_flux_x0_equation_rhs_kg_m2_s,water_flux_x0_residual_kg_m2_s,water_flux_x0_residual_limit_kg_m2_s,water_flux_x0_residual_pass,salt_flux_x0_kg_m2_s,salt_flux_x0_equation_rhs_kg_m2_s,salt_flux_x0_residual_kg_m2_s,salt_flux_x0_residual_limit_kg_m2_s,salt_flux_x0_residual_pass,water_flux_x1_kg_m2_s,water_flux_x1_equation_rhs_kg_m2_s,water_flux_x1_residual_kg_m2_s,water_flux_x1_residual_limit_kg_m2_s,water_flux_x1_residual_pass,salt_flux_x1_kg_m2_s,salt_flux_x1_equation_rhs_kg_m2_s,salt_flux_x1_residual_kg_m2_s,salt_flux_x1_residual_limit_kg_m2_s,salt_flux_x1_residual_pass,water_mass_recovery,outlet_water_flux_kg_m2_s,specific_energy_kwh_m3,feed_outlet_pressure_bar,feed_inlet_pressure_bar,permeate_inlet_pressure_bar,permeate_outlet_pressure_bar,feed_interface_osmotic_pressure_x0_bar,feed_interface_osmotic_pressure_x1_bar,permeate_osmotic_pressure_x0_bar,permeate_osmotic_pressure_x1_bar,hydraulic_pressure_difference_x0_bar,hydraulic_pressure_difference_x1_bar,net_driving_pressure_x0_bar,net_driving_pressure_x1_bar,water_tap_status,surrogate_status,surrogate_permeate_m3_h,surrogate_specific_energy_kwh_m3,surrogate_pressure_bar,surrogate_recovery,surrogate_production_class,watertap_production_class,surrogate_permeate_m3_h_signed_error,surrogate_permeate_m3_h_absolute_error,surrogate_pressure_bar_signed_error,surrogate_pressure_bar_absolute_error,surrogate_recovery_signed_error,surrogate_recovery_absolute_error,surrogate_specific_energy_kwh_m3_signed_error,surrogate_specific_energy_kwh_m3_absolute_error,production_class_agreement,meaningful_false_positive
+0.0,700.0,intentional_pump_off,,relaxed_diagnostic,relaxed_diagnostic,pump_off,False,True,,,,,,,,,,,not_run,not_run,not_run,,,Pump power is below configured minimum load; no solve run.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,intentional_pump_off,not_evaluated_pump_off,,,,,pump_off,pump_off,,,,,,,,,,
+20.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,extrapolation,False,True,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.37305722548772524,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+22.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,extrapolation,False,True,10.352941176470589,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0001696379439032939,,0.4375678993534207,2.8353839620623705e-06,negligible,unknown_due_to_failure,,,,,,,,,,
+24.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,extrapolation,False,True,11.294117647058822,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.024109618468154796,,0.45790194169436915,0.00040445471976546224,production,unknown_due_to_failure,,,,,,,,,,
+26.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,extrapolation,False,True,12.235294117647058,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.03866331823351483,,0.42896676998306627,0.000648610183084955,production,unknown_due_to_failure,,,,,,,,,,
+28.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,extrapolation,False,True,13.176470588235293,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InfeasibleConstraintException,Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0],"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 635, in initialize_build
+    interval_initializer(self)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\util\initialization.py"", line 166, in interval_initializer
+    fbbt(
+    ~~~~^
+        blk, feasibility_tol=feasibility_tol, deactivate_satisfied_constraints=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1545, in fbbt
+    _new_var_bounds = _fbbt_block(comp, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1450, in _fbbt_block
+    _new_var_bounds = _fbbt_con(c, config)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\contrib\fbbt\fbbt.py"", line 1342, in _fbbt_con
+    raise InfeasibleConstraintException(
+        'Detected an infeasible constraint during FBBT: {0}'.format(str(con))
+    )
+pyomo.common.errors.InfeasibleConstraintException: Detected an infeasible constraint during FBBT: fs.unit.feed_side.pressure_balance[0.0]
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0424273393650955,,0.34952972548844136,0.0007117581781950122,production,unknown_due_to_failure,,,,,,,,,,
+30.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,14.117647058823527,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.03489377777031233,,0.2228858184349175,0.0005853778719950428,production,unknown_due_to_failure,,,,,,,,,,
+32.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.016610164156697,,0.0571477583941854,0.0002786543855985804,production,unknown_due_to_failure,,,,,,,,,,
+34.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,16.0,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+36.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,16.941176470588236,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+38.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,17.88235294117647,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+40.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+42.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,19.76470588235294,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+44.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,20.705882352941178,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+46.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,21.647058823529413,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+48.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,22.588235294117645,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+50.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+52.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,24.470588235294116,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+54.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,25.41176470588235,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.0,,0.0,0.0,zero,unknown_due_to_failure,,,,,,,,,,
+56.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,26.352941176470587,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.008244947522048365,,0.17697697475828056,0.00013831545043471193,negligible,unknown_due_to_failure,,,,,,,,,,
+58.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,27.29411764705882,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,failure,not_run,not_run,initialize,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\validate_ro_surrogate.py"", line 388, in run_watertap_point
+    unit.initialize()
+    ~~~~~~~~~~~~~~~^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,initialization_failure,evaluated,0.05962647579879962,,0.3992084000839724,0.0010002959722394933,production,unknown_due_to_failure,,,,,,,,,,
+59.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,27.76470588235294,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,60.0,success,ok,optimal,flux_residual_check,FluxResidualToleranceExceeded,Local membrane flux equations exceed provisional residual limits: salt_flux_x1,,Ipopt 3.13.2\x3a Optimal Solution Found,0.4148942526996941,27.76470588235294,0.006965470050213716,3462.1085239827557,unassessed_no_project_limit,failed,salt_flux_x1,0.00032900685985947606,0.0003290068598594415,3.458604930228759e-17,3.2900695985947604e-06,True,1.13670123705178e-06,1.1367012364810242e-06,5.707557873318916e-16,1.13680123705178e-08,True,2.742930767891149e-07,2.742930766031204e-07,1.8599451211297386e-16,2.743930767891149e-09,True,1.0000892381045221e-08,1.392869176104199e-09,8.608023204941022e-09,1.010089238104522e-10,False,0.007025199849295508,2.742930767891149e-07,142.204910326162,1.0464983749785126,27.76470588235294,1.01325,1.01325,28.659921318964393,28.71354255260016,2.6918151029434583,28.68094725637546,26.75145588235294,0.03324837497851263,0.7833496663320041,0.0006530787538139293,flux_residual_failure,evaluated,0.08216415921595908,,0.48701722750058574,0.0013783905546569236,production,unknown_due_to_failure,,,,,,,,,,
+60.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,61.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,0.4792085324643003,28.235294117647054,0.008044441086858277,3071.027924083514,unassessed_no_project_limit,passed,,0.0003796981759432432,0.00037969817594324373,-5.421010862427522e-19,3.796982759432437e-06,True,1.1522680891767924e-06,1.1522680891767924e-06,0.0,1.1523680891767924e-08,True,6.260561712808087e-07,6.26056171283021e-07,-2.212238299991419e-18,6.26156171283021e-09,True,2.24648689519662e-08,2.2464868951966112e-08,8.602678370551488e-23,2.2564868951966198e-10,True,0.008114201843345529,6.260561712808087e-07,125.2064517537985,1.540207048934099,28.235294117647054,1.01325,1.01325,28.682259665103924,28.745091977551006,2.3642588235122095,28.219625538548534,27.222044117647055,0.5269570489340991,0.9040432760553401,0.00149060993162764,successful_production,evaluated,0.10136765870194873,,0.5539266958106803,0.001700551026844851,production,production,-0.37784087376235154,0.37784087376235154,-27.681367421836374,27.681367421836374,-0.006343890060013426,0.006343890060013426,,,True,False
+61.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,28.705882352941178,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,62.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,0.5562861719430606,28.705882352941178,0.009337549734475417,2726.3083491510797,unassessed_no_project_limit,passed,,0.00044025859114503484,0.0004402585911450361,-1.2468324983583301e-18,4.402586911450361e-06,True,1.1667825403428501e-06,1.1667825403428501e-06,0.0,1.16688254034285e-08,True,1.238370714537013e-06,1.238370714539755e-06,-2.7418456502621702e-18,1.2384707145397549e-08,True,4.3724763290140743e-08,4.3724763290140955e-08,-2.117582368135751e-22,4.3824763290140957e-10,True,0.009419319515443472,1.238370714537013e-06,109.65579062828786,2.0384791017081216,28.705882352941178,1.01325,1.01325,28.709021561851106,28.782965580051833,2.0646239497314443,27.760684980045,27.692632352941178,1.0252291017081216,1.048234740821517,0.002948501701287798,successful_production,evaluated,0.11636220211620864,,0.5963705598856839,0.0019521021042445917,production,production,-0.439923969826852,0.439923969826852,-28.109511793055493,28.109511793055493,-0.007385447630230825,0.007385447630230825,,,True,False
+62.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,29.17647058823529,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,64.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,0.6472697954794822,29.17647058823529,0.010863918145225604,2410.681044213163,unassessed_no_project_limit,passed,,0.0005118288004962659,0.0005118288004962646,1.3010426069826053e-18,5.11828900496266e-06,True,1.1801211348677107e-06,1.1801211348677109e-06,-2.117582368135751e-22,1.1802211348677109e-08,True,1.8773863922120134e-06,1.8773863922122398e-06,-2.2636955515371177e-19,1.87748639221224e-08,True,6.52125923626108e-08,6.521259236261063e-08,1.7205356741102976e-22,6.531259236261081e-10,True,0.01095990036031498,1.8773863922120134e-06,95.78695071669746,2.541706057146343,29.17647058823529,1.01325,1.01325,28.740729702800824,28.827939242083755,1.7961491157471152,27.303953152537918,28.16322058823529,1.5284560571463428,1.2186400011815834,0.0044699676005064415,successful_production,evaluated,0.12634840777393277,,0.6113039462582015,0.0021196332345101037,production,production,-0.5209213877055494,0.5209213877055494,-28.56516664197709,28.56516664197709,-0.008744284910715501,0.008744284910715501,,,True,False
+64.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,30.11764705882353,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,65.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,0.8734160671561049,30.11764705882353,0.014657716772198117,1882.3269365418853,unassessed_no_project_limit,passed,,0.000689946084278967,0.0006899460842789691,-2.0599841277224584e-18,6.899461842789691e-06,True,1.2030572479161074e-06,1.2030572479161076e-06,-2.117582368135751e-22,1.2031572479161076e-08,True,3.2412706068303825e-06,3.241270606828469e-06,1.9134474278474645e-18,3.2413706068303824e-08,True,1.0890366194309962e-07,1.0890366194309963e-07,-1.3234889800848443e-23,1.0900366194309964e-09,True,0.014789123694607078,3.2412706068303825e-06,73.27550111184449,3.5638289348060797,30.11764705882353,1.01325,1.01325,28.819928129566772,28.940715123738222,1.3582598428360289,26.397853499900783,29.10439705882353,2.5505789348060794,1.642728772092788,0.007717310968640589,successful_production,evaluated,0.1286514059055255,,0.5497966745574567,0.0021582726251879116,production,production,-0.7447646612505794,0.7447646612505794,-29.567850384266073,29.567850384266073,-0.012499444147010206,0.012499444147010206,,,True,False
+65.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,30.588235294117645,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,66.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,1.0077354666987808,30.588235294117645,0.016911002407196195,1671.1318990369105,unassessed_no_project_limit,passed,,0.0007958218044743315,0.0007958218044743308,6.505213034913027e-19,7.958219044743314e-06,True,1.212724645915941e-06,1.212724645915941e-06,0.0,1.212824645915941e-08,True,3.968248461208896e-06,3.968248461207991e-06,9.046311876675928e-19,3.9683484612088964e-08,True,1.310906902416712e-07,1.3109069024167156e-07,-3.441071348220595e-22,1.3119069024167156e-09,True,0.017063487871224574,3.968248461208896e-06,64.50105424286804,4.082376658979701,30.588235294117645,1.01325,1.01325,28.867161892898274,29.00826835388318,1.1869904189576088,25.948589905525402,29.574985294117646,3.069126658979701,1.8948138201769815,0.009448210621921582,successful_production,evaluated,0.12000495993794041,,0.4709248715468628,0.0020132212831926307,production,production,-0.8877305067608403,0.8877305067608403,-30.11731042257078,30.11731042257078,-0.014897781124003563,0.014897781124003563,,,True,False
+66.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,31.058823529411764,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,68.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,1.1544891664047536,31.058823529411764,0.019372861924740834,1492.4192261101805,unassessed_no_project_limit,passed,,0.0009115350189106336,0.0009115350189106343,-7.589415207398531e-19,9.115351189106343e-06,True,1.2213378222776837e-06,1.221337822277684e-06,-2.117582368135751e-22,1.221437822277684e-08,True,4.7262242677422505e-06,4.726224267742596e-06,-3.4558944247975454e-19,4.7263242677425964e-08,True,1.534767630677707e-07,1.534767630677707e-07,0.0,1.535767630677707e-09,True,0.0195483959227328,4.7262242677422505e-06,57.168141478134054,4.605264358215416,31.058823529411764,1.01325,1.01325,28.918900803654143,29.082515500697802,1.0436487478391272,25.50175405740558,30.045573529411765,3.5920143582154154,2.1703214735967506,0.011252914923193913,successful_production,evaluated,0.10447236752445005,,0.35985569371583814,0.0017526472558792997,production,production,-1.0500167988803035,1.0500167988803035,-30.698967835695925,30.698967835695925,-0.017620214668861534,0.017620214668861534,,,True,False
+68.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,32.0,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,70.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,1.4782635412777971,32.0,0.02480428157625071,1216.422420626523,unassessed_no_project_limit,passed,,0.0011668874626489735,0.0011668874626489753,-1.734723475976807e-18,1.1668875626489752e-05,True,1.2359984484040688e-06,1.2359984484040686e-06,2.117582368135751e-22,1.2360984484040687e-08,True,6.337570111183004e-06,6.337570111181563e-06,1.4408030432795649e-18,6.337670111183004e-08,True,1.9873288021810227e-07,1.9873288021810235e-07,-7.940933880509066e-23,1.9883288021810233e-09,True,0.025030707800430037,6.337570111183004e-06,45.99991686274116,5.661460235383146,32.0,1.01325,1.01325,29.033472307968683,29.24786785696879,0.8250257904662445,24.614747074231314,30.98675,4.648210235383146,2.778303482497563,0.015089452645670853,successful_production,evaluated,0.05288464838321417,,0.04667707960265277,0.0008872104473604958,production,production,-1.425378892894583,1.425378892894583,-31.953322920397348,31.953322920397348,-0.023917071128890216,0.023917071128890216,,,True,False
+70.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,80.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,1.8314146985861606,32.94117647058823,0.030728469779074587,1021.5313958659959,unassessed_no_project_limit,passed,,0.0014454226795883255,0.0014454226795883255,0.0,1.4454227795883255e-05,True,1.2481710271888924e-06,1.2481710271888924e-06,0.0,1.2482710271888924e-08,True,8.081049448309906e-06,8.081049448311142e-06,-1.2366681029912785e-18,8.081149448311142e-08,True,2.4445896922002964e-07,2.444589692200299e-07,-2.6469779601696886e-22,2.445589692200299e-09,True,0.031010442253143693,8.081049448309906e-06,38.22181838664914,6.727520497650863,32.94117647058823,1.01325,1.01325,29.15903128707047,29.43058151290356,0.6725873869306337,23.73555160917725,31.927926470588233,5.714270497650863,3.4414825704483967,0.01924059392455124,successful_production,evaluated,0.0,,0.0,0.0,zero,production,-1.8314146985861606,1.8314146985861606,-32.94117647058823,32.94117647058823,-0.030728469779074587,0.030728469779074587,,,False,False
+80.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,90.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,3.785488235938086,37.647058823529406,0.06350826939716704,585.8775428954275,unassessed_no_project_limit,passed,,0.002985170639877588,0.002985170639877588,0.0,2.985170739877588e-05,True,1.2932089178011422e-06,1.293208917801142e-06,2.117582368135751e-22,1.2933089178011421e-08,True,1.918510293041676e-05,1.9185102930415093e-05,1.666960840196463e-18,1.9185202930416761e-07,True,4.760713842740461e-07,4.760713842740459e-07,2.117582368135751e-22,4.761713842740462e-09,True,0.06409780615561118,1.918510293041676e-05,21.133337369935088,12.113680203917566,37.647058823529406,1.01325,1.01325,29.863663229250726,30.486682075550664,0.3374035482870057,19.431930688134084,36.63380882352941,11.100430203917567,7.107549142565688,0.045678816500986485,successful_production,evaluated,0.0,,0.0,0.0,zero,production,-3.785488235938086,3.785488235938086,-37.647058823529406,37.647058823529406,-0.06350826939716704,0.06350826939716704,,,False,False
+90.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,100.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,5.8377099432516175,42.35294117647058,0.09793441575545794,437.9128265717682,unassessed_no_project_limit,passed,,0.00459681121910984,0.004596811219109839,8.673617379884035e-19,4.59681131910984e-05,True,1.3304385142684565e-06,1.3304385142684562e-06,2.117582368135751e-22,1.3305385142684564e-08,True,3.62919104549367e-05,3.629191045493795e-05,-1.2536087619363645e-18,3.629201045493795e-07,True,7.08868041267357e-07,7.088680412673569e-07,1.0587911840678754e-22,7.08968041267357e-09,True,0.09884706463563983,3.62919104549367e-05,15.417004420378893,17.51445805348621,42.35294117647058,1.01325,1.01325,30.620317123401424,31.684970648742652,0.22541456385903086,15.270171905863439,41.33969117647058,16.50120805348621,10.944788616928186,0.08640931060699586,successful_production,evaluated,0.07590461925817725,,0.9598351509677028,0.001273201320584164,production,production,-5.76180532399344,5.76180532399344,-41.393106025502874,41.393106025502874,-0.09666121443487379,0.09666121443487379,,,True,False
+100.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,105.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,7.921263242128507,47.05882352941176,0.1328861200885345,365.10321950376743,unassessed_no_project_limit,passed,,0.006221551467363226,0.006221551467363226,0.0,6.221551567363225e-05,True,1.3661602942106428e-06,1.3661602942106428e-06,0.0,1.3662602942106428e-08,True,6.516539146892224e-05,6.516539146892312e-05,-8.809142651444724e-19,6.516549146892312e-07,True,9.408779636854769e-07,9.408779636854768e-07,1.0587911840678754e-22,9.40977963685477e-09,True,0.13412684550998183,6.516539146892224e-05,12.624249055145553,22.905363128753425,47.05882352941176,1.01325,1.01325,31.403374518325144,33.0093613940371,0.17101876834963683,11.272403959257298,46.04557352941176,21.892113128753426,14.813217779436254,0.15515569397362228,successful_production,evaluated,2.0345473980654116,,10.11830202588564,0.03413143761479533,production,production,-5.886715844063096,5.886715844063096,-36.94052150352612,36.94052150352612,-0.09875468247373917,0.09875468247373917,,,True,False
+105.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,106.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,8.97444607032183,49.411764705882355,0.15055329932323494,340.82438788602707,unassessed_no_project_limit,passed,,0.007034477140046905,0.007034477140046905,0.0,7.034477240046905e-05,True,1.3839215274969297e-06,1.3839215274969297e-06,0.0,1.3840215274969297e-08,True,8.809910624026033e-05,8.809910624025897e-05,1.3688052427629493e-18,8.809920624026034e-07,True,1.0560258124816356e-06,1.0560258124816356e-06,0.0,1.0561258124816355e-08,True,0.1519598711490709,8.809910624026033e-05,11.699886452850969,25.596714294569054,49.411764705882355,1.01325,1.01325,31.802981027108313,33.72686617731808,0.1532214165757391,9.35316165951155,48.398514705882356,24.583464294569055,16.748755095349782,0.20975977676252455,successful_production,evaluated,3.2734826135696085,,15.41742360042575,0.0549156531312115,production,production,-5.700963456752222,5.700963456752222,-33.994341105456606,33.994341105456606,-0.09563764619202345,0.09563764619202345,,,True,False
+106.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,49.882352941176464,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,106.8,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.186381056168651,49.882352941176464,0.15410851482723759,336.5739707564238,unassessed_no_project_limit,passed,,0.007197009856174906,0.007197009856174906,0.0,7.197009956174905e-05,True,1.3874761079663897e-06,1.3874761079663895e-06,2.117582368135751e-22,1.3875761079663897e-08,True,9.376875983196036e-05,9.376875983195894e-05,1.4230153513872246e-18,9.376885983196036e-07,True,1.0789418511096533e-06,1.0789418511096535e-06,-2.117582368135751e-22,1.0790418511096536e-08,True,0.1555484617861873,9.376875983196036e-05,11.538820276655196,26.134764506875644,49.882352941176464,1.01325,1.01325,31.883510949976415,33.87564898528031,0.1501457615973494,8.977393430385517,48.869102941176465,25.121514506875645,17.1357377527974,0.22325895198085632,successful_production,evaluated,3.5333565127401325,,16.496337924290174,0.05927522719323022,production,production,-5.6530245434285185,5.6530245434285185,-33.38601501688629,33.38601501688629,-0.09483328763400736,0.09483328763400736,,,True,False
+106.8,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,50.25882352941176,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,106.9,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.356315098062485,50.25882352941176,0.15695916287421385,333.29412277044116,unassessed_no_project_limit,passed,,0.00732701711214132,0.007327017112141318,1.734723475976807e-18,7.32701721214132e-05,True,1.3903210033754627e-06,1.3903210033754627e-06,0.0,1.3904210033754628e-08,True,9.862979108287543e-05,9.86297910828743e-05,1.1248597539537109e-18,9.862989108287542e-07,True,1.0972405835856276e-06,1.0972405835856276e-06,0.0,1.0973405835856275e-08,True,0.15842587114467954,9.862979108287543e-05,11.414750238811031,26.56517333541677,50.25882352941176,1.01325,1.01325,31.948078688131353,33.996078315027745,0.1477839971513055,8.678987815522584,49.24557352941176,25.55192333541677,17.445278838431708,0.23483283591160742,successful_production,evaluated,3.7446339203518884,,17.36695508894599,0.06281954895881914,production,production,-5.611681177710596,5.611681177710596,-32.89186844046577,32.89186844046577,-0.09413961391539472,0.09413961391539472,,,True,False
+106.9,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,50.305882352941175,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,107.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.377582639719506,50.305882352941175,0.15731592642065623,332.8912915395332,unassessed_no_project_limit,passed,,0.00734326674232056,0.007343266742320563,-2.6020852139652106e-18,7.343266842320563e-05,True,1.3906767022238582e-06,1.390676702223858e-06,2.117582368135751e-22,1.3907767022238582e-08,True,9.925916221872879e-05,9.92591622187291e-05,-3.1170812458958252e-19,9.92592622187291e-07,True,1.0995256488659744e-06,1.0995256488659744e-06,0.0,1.0996256488659743e-08,True,0.15878598394323384,9.925916221872879e-05,11.399526307261366,26.618972959296094,50.305882352941175,1.01325,1.01325,31.956158610403865,34.011222556485926,0.1474946915592663,8.641830935805853,49.292632352941176,25.605722959296095,17.483968434096578,0.23633133861602218,successful_production,evaluated,3.7712729588957496,,17.47634625528799,0.06326643619928336,production,production,-5.606309680823756,5.606309680823756,-32.82953609765319,32.82953609765319,-0.09404949022137286,0.09404949022137286,,,True,False
+107.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,50.35294117647058,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,108.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.398856120111022,50.35294117647058,0.1576727895832393,332.4900060575108,unassessed_no_project_limit,passed,,0.007359516078173825,0.007359516078173825,0.0,7.359516178173825e-05,True,1.391032421505983e-06,1.391032421505983e-06,0.0,1.3911324215059831e-08,True,9.989354096190698e-05,9.989354096190842e-05,-1.4365678785432934e-18,9.989364096190842e-07,True,1.1018101902788552e-06,1.1018101902788552e-06,0.0,1.1019101902788552e-08,True,0.15914619729945173,9.989354096190698e-05,11.384364079267987,26.672772314586375,50.35294117647058,1.01325,1.01325,31.964240519082747,34.026387284151774,0.14720667159746084,8.604706733760423,49.33969117647058,25.659522314586376,17.522657328985293,0.237841764195025,successful_production,evaluated,3.7979653769779538,,17.58587523050573,0.06371421876008397,production,production,-5.600890743133068,5.600890743133068,-32.767065945964845,32.767065945964845,-0.09395857082315533,0.09395857082315533,,,True,False
+108.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,109.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.611932347713537,50.8235294117647,0.16124714823916667,328.5594088742459,unassessed_no_project_limit,passed,,0.00752199257862329,0.00752199257862329,0.0,7.52199267862329e-05,True,1.3945908088650212e-06,1.3945908088650212e-06,0.0,1.3946908088650211e-08,True,0.00010652515765729465,0.00010652515765729438,2.710505431213761e-19,1.0652525765729465e-06,True,1.1246255258436014e-06,1.1246255258436011e-06,2.117582368135751e-22,1.1247255258436014e-08,True,0.16275411202061593,0.00010652515765729465,11.236034138930531,27.21075536954352,50.8235294117647,1.01325,1.01325,32.0451686336911,34.17918648551232,0.1443953615056561,8.235312443724258,49.810279411764704,26.19750536954352,17.90950613957926,0.2536313277554605,successful_production,evaluated,4.068000639977908,,18.68963625937535,0.06824422600004944,production,production,-5.54393170773563,5.54393170773563,-32.13389315238935,32.13389315238935,-0.09300292223911723,0.09300292223911723,,,True,False
+109.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,51.294117647058826,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,110.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,9.825680361608239,51.294117647058826,0.16483277541779404,324.7698631894257,unassessed_no_project_limit,passed,,0.00768443638995119,0.0076844363899511905,-8.673617379884035e-19,7.68443648995119e-05,True,1.3981515828883554e-06,1.3981515828883554e-06,0.0,1.3982515828883554e-08,True,0.0001137226271982068,0.00011372262719820894,-2.1412992906588713e-18,1.1372272719820894e-06,True,1.147381854311325e-06,1.1473818543113247e-06,4.235164736271502e-22,1.1474818543113251e-08,True,0.16637340176789323,0.0001137226271982068,11.093379388352014,27.748734072700817,51.294117647058826,1.01325,1.01325,32.12629430795802,34.33416608056381,0.1417037798306056,7.869450167858731,50.28086764705883,26.735484072700817,18.296277118931414,0.2707681599957361,successful_production,evaluated,4.34429739613274,,19.811831084318154,0.07287925729471433,production,production,-5.481382965475499,5.481382965475499,-31.482286562740672,31.482286562740672,-0.09195351812307971,0.09195351812307971,,,True,False
+110.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,51.764705882352935,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,111.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.040181729633277,51.764705882352935,0.16843103933686127,321.10969782374787,unassessed_no_project_limit,passed,,0.007846844778014594,0.007846844778014598,-3.469446951953614e-18,7.846844878014597e-05,True,1.401715031350715e-06,1.4017150313507151e-06,-2.117582368135751e-22,1.4018150313507151e-08,True,0.00012155342010705503,0.00012155342010705156,3.469446951953614e-18,1.2155352010705504e-06,True,1.1700723611356371e-06,1.1700723611356371e-06,0.0,1.1701723611356372e-08,True,0.17000544768927625,0.00012155342010705503,10.955976989474054,28.28673196539761,51.764705882352935,1.01325,1.01325,32.20761665925264,34.49146188396235,0.13912453407732192,7.5073928235815295,50.751455882352936,27.27348196539761,18.682963757177617,0.28941290501678907,successful_production,evaluated,4.6277943419532175,,20.957073336150657,0.07763505924697234,production,production,-5.4123873876800594,5.4123873876800594,-30.807632546202278,30.807632546202278,-0.09079598008988893,0.09079598008988893,,,True,False
+111.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,52.23529411764706,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,112.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.255530582601715,52.23529411764706,0.1720435189455272,317.5677714340334,unassessed_no_project_limit,passed,,0.00800921521882247,0.008009215218822469,1.734723475976807e-18,8.009215318822471e-05,True,1.405281419454e-06,1.4052814194539999e-06,2.117582368135751e-22,1.405381419454e-08,True,0.00013009476736936584,0.000130094767369364,1.8431436932253575e-18,1.3009486736936583e-06,True,1.1926892928328925e-06,1.1926892928328925e-06,0.0,1.1927892928328924e-08,True,0.17365184365541864,0.00013009476736936584,10.823428305923937,28.824776176801276,52.23529411764706,1.01325,1.01325,32.289134897864784,34.651228639787924,0.1366508250331318,7.14945190910418,51.22204411764706,27.811526176801276,19.069560044815404,0.3097494461175323,successful_production,evaluated,4.9194886095871855,,22.130153877707603,0.08252835899550735,production,production,-5.336041973014529,5.336041973014529,-30.105140239939455,30.105140239939455,-0.08951515995001984,0.08951515995001984,,,True,False
+112.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,52.705882352941174,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,113.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.47183544741012,52.705882352941174,0.17567203467293033,314.1333655848468,unassessed_no_project_limit,passed,,0.008171545377975141,0.008171545377975136,5.204170427930421e-18,8.171545477975141e-05,True,1.4088509920331208e-06,1.4088509920331208e-06,0.0,1.4089509920331208e-08,True,0.00013943513584241507,0.00013943513584241447,5.963111948670274e-19,1.3943523584241508e-06,True,1.2152238122276528e-06,1.2152238122276526e-06,2.117582368135751e-22,1.2153238122276528e-08,True,0.17731442729875918,0.00013943513584241507,10.695355228075101,29.36289792752948,52.705882352941174,1.01325,1.01325,32.37084831791338,34.813643020305626,0.13427638872252598,6.795983511448563,51.692632352941175,28.34964792752948,19.456060423750323,0.3319884186724167,successful_production,evaluated,5.22038710300586,,23.335801783678146,0.08757604785376474,production,production,-5.25144834440426,5.25144834440426,-29.370080569263028,29.370080569263028,-0.08809598681916558,0.08809598681916558,,,True,False
+113.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,53.17647058823529,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,114.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.689221284661475,53.17647058823529,0.17931868260726896,310.7960857244437,unassessed_no_project_limit,passed,,0.008333833092459495,0.008333833092459497,-1.734723475976807e-18,8.333833192459497e-05,True,1.4124239755091122e-06,1.4124239755091122e-06,0.0,1.4125239755091122e-08,True,0.00014967586362103975,0.00014967586362104113,-1.3823577699190182e-18,1.4967596362104114e-06,True,1.2376658373281205e-06,1.2376658373281207e-06,-2.117582368135751e-22,1.2377658373281208e-08,True,0.18099531451558593,0.00014967586362103975,10.571396829640868,29.901133084192193,53.17647058823529,1.01325,1.01325,32.452756289296154,34.97890703127175,0.13199544501205396,6.447395050939181,52.16322058823529,28.887883084192193,19.84245974395119,0.35637110385962245,successful_production,evaluated,5.531456092129179,,24.578441031641283,0.09279433571909217,production,production,-5.157765192532295,5.157765192532295,-28.598029556594007,28.598029556594007,-0.0865243468881768,0.0865243468881768,,,True,False
+114.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,53.647058823529406,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,115.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,10.907831691596535,53.647058823529406,0.18298587144775968,307.5457709759238,unassessed_no_project_limit,passed,,0.008496076354492576,0.008496076354492572,3.469446951953614e-18,8.496076454492575e-05,True,1.4160005796224993e-06,1.4160005796224995e-06,-2.117582368135751e-22,1.4161005796224995e-08,True,0.0001609329245522927,0.00016093292455228932,3.3881317890172014e-18,1.6093302455229271e-06,True,1.26000386641061e-06,1.2600038664106105e-06,-4.235164736271502e-22,1.2601038664106104e-08,True,0.18469693676718707,0.0001609329245522927,10.451206364673407,30.43952275078657,53.647058823529406,1.01325,1.01325,32.53485825054453,35.14725180527615,0.12980265199744426,6.104152684375982,52.63380882352941,29.42627275078657,20.22875322498232,0.3831736298864037,successful_production,evaluated,5.853570901154111,,25.86195156602773,0.09819790705661571,production,production,-5.054260790442424,5.054260790442424,-27.785107257501675,27.785107257501675,-0.08478796439114397,0.08478796439114397,,,True,False
+115.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,54.11764705882353,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,130.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,11.1278311854094,54.11764705882353,0.18667636080495167,304.3724151131829,unassessed_no_project_limit,passed,,0.008658273297150756,0.008658273297150756,0.0,8.658273397150756e-05,True,1.419580998975086e-06,1.4195809989750861e-06,-2.117582368135751e-22,1.4196809989750862e-08,True,0.00017333875476146458,0.0001733387547614667,-2.1141942363467336e-18,1.7333885476146669e-06,True,1.282224795270774e-06,1.2822247952707738e-06,2.117582368135751e-22,1.282324795270774e-08,True,0.18842207974210773,0.00017333875476146458,10.334448652562756,30.978113868961778,54.11764705882353,1.01325,1.01325,32.61715370246757,35.31894170897243,0.1276930654315591,5.766789160871289,53.10439705882353,29.96486386896178,20.61493642178752,0.41271132086063744,successful_production,evaluated,6.187467541125341,,27.18944334500344,0.10379910949355967,production,production,-4.9403636442840595,4.9403636442840595,-26.92820371382009,26.92820371382009,-0.08287725131139201,0.08287725131139201,,,True,False
+130.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,61.17647058823529,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,145.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,14.759135855279608,61.17647058823529,0.2475911282355807,260.0947457454095,unassessed_no_project_limit,passed,,0.011084711828088921,0.01108471182808892,1.734723475976807e-18,0.00011084711928088921,True,1.4738438690008089e-06,1.4738438690008087e-06,2.117582368135751e-22,1.4739438690008088e-08,True,0.0006288880570536244,0.000628888057053623,1.4094628242311558e-18,6.288881570536245e-06,True,1.588304082539959e-06,1.5883040825399592e-06,-2.117582368135751e-22,1.5884040825399595e-08,True,0.24990917158182813,0.0006288880570536244,8.80810375856095,39.12614120567767,61.17647058823529,1.01325,1.01325,33.87460292366791,38.583028446301086,0.10355335469195738,1.967489757417758,60.16322058823529,38.11289120567767,26.392171019259344,1.4973525167943436,successful_production,evaluated,12.365775843712543,,50.77303885530563,0.20744108771607134,production,production,-2.393360011567065,2.393360011567065,-10.403431732929661,10.403431732929661,-0.04015004051950935,0.04015004051950935,,,True,False
+145.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,68.23529411764706,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,160.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,18.988793587133976,68.23529411764706,0.3185426390976955,222.48148980070437,unassessed_no_project_limit,passed,,0.013496811307206334,0.013496811307206332,1.734723475976807e-18,0.00013496811407206333,True,1.529364012655117e-06,1.5293640126551163e-06,6.352747104407253e-22,1.529464012655117e-08,True,0.001573659793693647,0.0015736597936936477,-6.505213034913027e-19,1.5736598936936478e-05,True,1.8405666901639783e-06,1.840566690163978e-06,2.117582368135751e-22,1.8406666901639785e-08,True,0.3215278808482166,0.001573659793693647,7.636082794551309,47.374633791682335,68.23529411764706,1.01325,1.01325,35.17502935238481,43.52558757037378,0.08825025189569094,0.9110128112953645,67.22204411764706,46.361383791682336,32.13526501715794,3.7468090326039203,successful_production,evaluated,17.25376982698374,,64.05976094586508,0.2894372462294724,production,production,-1.7350237601502378,1.7350237601502378,-4.175533171781979,4.175533171781979,-0.029105392868223057,0.029105392868223057,,,True,False
+160.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,75.0,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,warm_start,175.0,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,22.89118926422349,75.0,0.3840044678797303,200.76802835048431,unassessed_no_project_limit,passed,,0.015793256453478493,0.015793256453478493,0.0,0.00015793256553478494,True,1.5839126835934731e-06,1.5839126835934731e-06,0.0,1.5840126835934733e-08,True,0.0023743540736830076,0.0023743540736830054,2.168404344971009e-18,2.3743541736830074e-05,True,2.0820694489782113e-06,2.0820694489782113e-06,0.0,2.0821694489782115e-08,True,0.3876052230726318,0.0023743540736830076,6.989588795636017,55.16163019487323,75.0,1.01325,1.01325,36.46186639745491,49.17815483516818,0.07810795335609622,0.6829986252544846,73.98675,54.14838019487323,37.602991555901184,5.6532239849595385,successful_production,evaluated,19.997123155311975,,67.61062743042292,0.3354561996318427,production,production,-2.8940661089115167,2.8940661089115167,-7.389372569577077,7.389372569577077,-0.048548268247887605,0.048548268247887605,,,True,False
+175.0,700.0,default_validation_grid,,relaxed_diagnostic,relaxed_diagnostic,in_training_bounds,False,True,75.0,1.01325,17.0,35.0,298.15,0.8,1e-07,0.0001,cold_start,,success,ok,optimal,,,,,Ipopt 3.13.2\x3a Optimal Solution Found,22.891189264223495,75.0,0.38400446787973036,200.76802835048423,unassessed_no_project_limit,passed,,0.015793256453478496,0.015793256453478496,0.0,0.00015793256553478497,True,1.5839126835934734e-06,1.5839126835934736e-06,-2.117582368135751e-22,1.5840126835934736e-08,True,0.002374354073683005,0.0023743540736830054,-4.336808689942018e-19,2.3743541736830054e-05,True,2.0820694489782105e-06,2.082069448978211e-06,-4.235164736271502e-22,2.082169448978211e-08,True,0.38760522307263184,0.002374354073683005,7.6448627452268925,55.16163019487323,75.0,1.01325,1.01325,36.461866397454905,49.17815483516818,0.07810795335609617,0.682998625254485,73.98675,54.14838019487323,37.60299155590119,5.6532239849595385,successful_production,evaluated,20.24367114971483,,68.21074381353691,0.33959202018124734,production,production,-2.6475181145086637,2.6475181145086637,-6.789256186463092,6.789256186463092,-0.044412447698483015,0.044412447698483015,,,True,False

@@ -1,0 +1,68 @@
+{
+  "setup_summary_sha256": "905810ce2d947c2d0f265fc1de1a50bc1338e6da06b58a62ed536c848247aa1e",
+  "scope": "Coupled WaterTAP 0D reference, assumed fixed hardware",
+  "setup": {
+    "nominal_feed_m3_h": 59.91424040099464,
+    "nominal_feed_kg_s": 17.0,
+    "nominal_inlet_bar_abs": 75.0,
+    "pump_efficiency": 0.7695937371507449,
+    "valve_coefficient": 0.03970134954356354,
+    "channel_coefficient": 0.00846497239619526,
+    "permeance": 0.637895459298342
+  },
+  "outlet_water_flux_floor_kg_m2_s": 5e-05,
+  "checked": 71,
+  "total": 71,
+  "unresolved_kw": [],
+  "offline_candidate_validation": {
+    "passed": true,
+    "holdout_count": 70,
+    "metrics": {
+      "pressure_bar_mae": 0.0019343065776646082,
+      "permeate_m3_h_mae": 0.0008248062089455983,
+      "recovery_mae": 2.5701713889573643e-05,
+      "specific_energy_kwh_m3_mae": 0.03346450940873937,
+      "pressure_p95_bar": 0.00881397049556866,
+      "flow_max_error_m3_h": 0.010589243678681859,
+      "positive_flow_pass_fraction": 1.0,
+      "production_class_agreement": 1.0
+    },
+    "retentate_pressure_mae_bar": 0.0017073213792095031,
+    "max_interpolated_power_error_kw": 0.011265797127737898,
+    "max_interpolated_valve_error_bar": 0.004740476716623476,
+    "gates": {
+      "flow": true,
+      "mixed_solution_flow": true,
+      "pressure_mae": true,
+      "pressure_p95": true,
+      "retentate_pressure_mae": true,
+      "recovery_mae": true,
+      "production_class": true,
+      "trace_coverage": true,
+      "interpolated_power_balance": true,
+      "interpolated_valve_balance": true
+    },
+    "replay": {
+      "without_accumulator": {
+        "trace_sha256": "7c6169e8f3c7bcc7f41b5c91ea45bb5da88149925cfcd0b2d2f756717168aecd",
+        "pump_on_seconds": 412.5799999999994,
+        "covered_seconds": 412.5799999999994,
+        "covered_kwh": 11.940326595173048,
+        "unsupported_pump_on_intervals": 0,
+        "legacy_fallback_intervals": 0,
+        "max_shaft_power_error_kw": 0.007566863402828972,
+        "max_valve_error_bar": 0.0015161759457420487
+      },
+      "with_accumulator": {
+        "trace_sha256": "3fd464bd79f698811291539fe11ca8f45f7b48eadecb67fbe722c77a2e8371db",
+        "pump_on_seconds": 471.47999999999996,
+        "covered_seconds": 471.47999999999996,
+        "covered_kwh": 12.569011822626331,
+        "unsupported_pump_on_intervals": 0,
+        "legacy_fallback_intervals": 0,
+        "max_shaft_power_error_kw": 0.01126524084174818,
+        "max_valve_error_bar": 0.004740242639901027
+      }
+    }
+  }
+}

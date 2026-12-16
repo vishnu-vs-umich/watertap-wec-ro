@@ -214,3 +214,47 @@ python -m watertap_contrib.wec_ro.simulation.train_surrogates --reset-surrogates
 conda activate watertap-wec-ro
 pytest
 ```
+
+## 3D sea-state response surface plot
+
+Generate a 3D response-surface figure (with current sea states as markers):
+
+```powershell
+conda activate watertap-wec-ro
+python -m watertap_contrib.wec_ro.simulation.plot_sea_states_3d
+```
+
+By default this picks up all `data\climates\sea_state_*.csv` files (e.g., sea_state_1..4) and overlays all sets as markers.
+The default 3D viewpoint is the back side with reversed Tp/Hs axes for clearer separation.
+
+Optional custom inputs:
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.plot_sea_states_3d `
+  --sea-states-file data\sea_states.csv `
+  --output results\sea_state_response_3d.png `
+  --n-hs 100 --n-tp 100
+```
+
+Use the original front-side / normal-axis view:
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.plot_sea_states_3d `
+  --front-view --normal-axes `
+  --output results\sea_state_response_3d_front.png
+```
+
+Interactive rotate/pan/roll view:
+
+```powershell
+python -m watertap_contrib.wec_ro.simulation.plot_sea_states_3d --interactive
+```
+
+Controls:
+- Mouse left drag: rotate
+- Mouse right drag: pan
+- Arrow keys: azimuth/elevation
+- `q` / `e`: roll
+
+In `--interactive` mode, the two response surfaces open in separate windows
+(WEC power and RO water).

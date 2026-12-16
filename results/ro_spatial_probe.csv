@@ -1,0 +1,459 @@
+finite_elements,bound_mode,p_pump_kw,membrane_area_m2,seed_pump_kw,feed_pressure_bar,permeate_pressure_bar,feed_mass_flow_kg_s,feed_salinity_g_per_l,feed_temperature_K,pump_efficiency,outlet_water_flux_lower_bound_kg_m2_s,water_mass_recovery_lower_bound,total_pressure_drop_lower_bound_bar,status,error_type,error_message,error_traceback,solver_status,termination_condition,solver_message,flux_check_failures,constraint_scan_failures,bound_scan_failures,minimum_local_water_flux_kg_m2_s,pressure_drop_bar,permeate_m3_h,product_nacl_mg_l,recovery
+10,original,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-10.0,initialize_exception,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 61, in probe
+    try:
+    
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,
+10,original,108,700.0,,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-10.0,initialize_exception,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 61, in probe
+    try:
+    
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,
+10,drop_floor_relaxed,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0037087318298175045,-17.872848435047896,20.949732689363056,224.47251044992115,0.3514381427037436
+10,drop_floor_relaxed,150,700.0,160.0,70.58823529411764,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_floor_relaxed,120,700.0,160.0,56.47058823529411,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0005090726871809988,-22.048666870188782,9.536592283507684,388.3217640826128,0.15998557623432025
+10,drop_floor_relaxed,108,700.0,120.0,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.00014827310252817853,-23.471115181443135,6.179457055766835,545.4997319455999,0.10367032272593509
+10,drop_floor_relaxed,105,700.0,108.0,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0001151507547896159,-23.818977190462114,5.434098944175758,603.1123311477209,0.09116701423098846
+10,drop_floor_relaxed,100,700.0,105.0,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,95,700.0,105.0,44.705882352941174,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,90,700.0,105.0,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,85,700.0,105.0,39.99999999999999,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,80,700.0,105.0,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,75,700.0,105.0,35.29411764705882,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,70,700.0,105.0,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,65,700.0,105.0,30.588235294117645,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,60,700.0,105.0,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,55,700.0,105.0,25.882352941176467,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,50,700.0,105.0,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,45,700.0,105.0,21.17647058823529,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,40,700.0,105.0,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,35,700.0,105.0,16.470588235294116,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,32,700.0,105.0,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_floor_relaxed,20,700.0,105.0,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.003708731829817499,-17.872848435047896,20.949732689363056,224.47251044992117,0.3514381427037436
+10,drop_and_flux_floors_relaxed,150,700.0,160.0,70.58823529411764,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0030396187177499684,-18.768927730710274,18.4310407471199,241.52440761066373,0.30918759297481285
+10,drop_and_flux_floors_relaxed,120,700.0,150.0,56.47058823529411,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0005090726871809788,-22.048666870188782,9.536592283507678,388.32176408261313,0.15998557623432016
+10,drop_and_flux_floors_relaxed,108,700.0,120.0,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,105,700.0,120.0,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,100,700.0,120.0,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,95,700.0,120.0,44.705882352941174,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,90,700.0,120.0,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+10,drop_and_flux_floors_relaxed,85,700.0,120.0,39.99999999999999,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,80,700.0,120.0,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,75,700.0,120.0,35.29411764705882,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+10,drop_and_flux_floors_relaxed,70,700.0,120.0,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,65,700.0,120.0,30.588235294117645,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,60,700.0,120.0,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,55,700.0,120.0,25.882352941176467,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,50,700.0,120.0,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,45,700.0,120.0,21.17647058823529,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,40,700.0,120.0,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+10,drop_and_flux_floors_relaxed,35,700.0,120.0,16.470588235294116,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,32,700.0,120.0,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+10,drop_and_flux_floors_relaxed,20,700.0,120.0,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+20,original,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-10.0,initialize_exception,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 61, in probe
+    try:
+    
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,
+20,original,108,700.0,,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-10.0,initialize_exception,InitializationError,Unit model fs.unit failed to initialize,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 61, in probe
+    try:
+    
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\core\initialization_mixin.py"", line 23, in initialize
+    return super().initialize(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\idaes\core\base\unit_model.py"", line 540, in initialize
+    flags = blk.initialize_build(*args, **kwargs)
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap\unit_models\reverse_osmosis_base.py"", line 656, in initialize_build
+    raise InitializationError(f""Unit model {self.name} failed to initialize"")
+idaes.core.util.exceptions.InitializationError: Unit model fs.unit failed to initialize
+",,,,,,,,,,,
+20,drop_floor_relaxed,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.003514943042675621,-18.01726079631205,21.334931394326865,220.13594848752925,0.357899593128459
+20,drop_floor_relaxed,150,700.0,160.0,70.58823529411764,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.002875923654211806,-18.883038712304533,18.81131800251291,236.57867209160906,0.3155665087523714
+20,drop_floor_relaxed,120,700.0,150.0,56.47058823529411,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.00047502518642461876,-22.034225421258913,9.92085406565264,374.829284045357,0.1664313968196142
+20,drop_floor_relaxed,108,700.0,120.0,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.0001451379374106217,-23.406685142210364,6.530028139074889,520.2841438925877,0.10955104736211159
+20,drop_floor_relaxed,105,700.0,108.0,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.00011353246026225815,-23.744976775036385,5.770496333426144,573.1375717383377,0.09680999713815955
+20,drop_floor_relaxed,100,700.0,105.0,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,95,700.0,105.0,44.705882352941174,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,90,700.0,105.0,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,85,700.0,105.0,39.99999999999999,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,80,700.0,105.0,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,75,700.0,105.0,35.29411764705882,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,70,700.0,105.0,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,65,700.0,105.0,30.588235294117645,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,60,700.0,105.0,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,55,700.0,105.0,25.882352941176467,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,50,700.0,105.0,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,45,700.0,105.0,21.17647058823529,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,40,700.0,105.0,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,35,700.0,105.0,16.470588235294116,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,32,700.0,105.0,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_floor_relaxed,20,700.0,105.0,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,0.0001,0.01,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,160,700.0,,75.0,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.003514943042675632,-18.017260796312048,21.33493139432686,220.1359484875293,0.35789959312845887
+20,drop_and_flux_floors_relaxed,150,700.0,160.0,70.58823529411764,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.002875923654211814,-18.883038712304533,18.811318002512902,236.57867209160906,0.3155665087523713
+20,drop_and_flux_floors_relaxed,120,700.0,150.0,56.47058823529411,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,checked_solution,,,,ok,optimal,Ipopt 3.13.2\x3a Optimal Solution Found,,,,0.00047502518642461756,-22.03422542125891,9.920854065652643,374.82928404535676,0.16643139681961425
+20,drop_and_flux_floors_relaxed,108,700.0,120.0,50.8235294117647,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,105,700.0,120.0,49.411764705882355,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+20,drop_and_flux_floors_relaxed,100,700.0,120.0,47.05882352941176,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,95,700.0,120.0,44.705882352941174,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,90,700.0,120.0,42.35294117647058,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+20,drop_and_flux_floors_relaxed,85,700.0,120.0,39.99999999999999,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+20,drop_and_flux_floors_relaxed,80,700.0,120.0,37.647058823529406,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+20,drop_and_flux_floors_relaxed,75,700.0,120.0,35.29411764705882,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+20,drop_and_flux_floors_relaxed,70,700.0,120.0,32.94117647058823,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+20,drop_and_flux_floors_relaxed,65,700.0,120.0,30.588235294117645,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,
+20,drop_and_flux_floors_relaxed,60,700.0,120.0,28.235294117647054,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,55,700.0,120.0,25.882352941176467,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,50,700.0,120.0,23.52941176470588,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,45,700.0,120.0,21.17647058823529,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,40,700.0,120.0,18.823529411764703,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,infeasible,Ipopt 3.13.2\x3a Converged to a locally infeasible point. Problem may be infeasible.,,,,,,,,
+20,drop_and_flux_floors_relaxed,35,700.0,120.0,16.470588235294116,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+20,drop_and_flux_floors_relaxed,32,700.0,120.0,15.058823529411764,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,solve_exception,ValueError,Cannot load a SolverResults object with bad status: error,"Traceback (most recent call last):
+  File ""C:\Users\VVIJAYAS\OneDrive - NLR\Documents\Python Projects\watertap-wec-ro\scripts\diagnose_ro_spatial.py"", line 65, in probe
+    ro_runner.DEFAULT_PUMP_EFFICIENCY,
+         ^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\watertap_solvers\_base.py"", line 139, in solve
+    return solver.solve(blk, *args, **kwds)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\opt\base\solvers.py"", line 662, in solve
+    _model.solutions.load_from(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        result,
+        ^^^^^^^
+        select=self._select_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        default_variable_value=self._default_variable_value,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ""C:\Users\VVIJAYAS\AppData\Local\anaconda3\Lib\site-packages\pyomo\core\base\PyomoModel.py"", line 231, in load_from
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Cannot load a SolverResults object with bad status: error
+",,,,,,,,,,,
+20,drop_and_flux_floors_relaxed,20,700.0,120.0,9.411764705882351,1.01325,17.0,35.0,298.15,0.8,1e-09,1e-06,-75.0,nonoptimal,,,,warning,maxIterations,Ipopt 3.13.2\x3a Maximum Number of Iterations Exceeded.,,,,,,,,

@@ -1,0 +1,127 @@
+{
+  "baseline_trace_sha256": "921b7ef0225eea03aa81c70a782805bd148b40d466e61e9cb190112cc201c302",
+  "accumulator_diagnostics_sha256": "517354b7796d01cea28afdde549a45067b1174df57e07aa0353f51115621e4d2",
+  "candidate_sha256": "6d0877b969b2fa8c79d535ecec5b00273cc4047f029cc0b953668ad975512b18",
+  "exact_baseline_match_columns": [
+    "time_s",
+    "p_pump_kw",
+    "pressure_bar",
+    "water_m3_h",
+    "recovery",
+    "omega_rad_s"
+  ],
+  "accumulator_pump_on_definition": "Positive delivered pump power; no controller flag in this export.",
+  "watertap_mass_flow_kg_s": 17.0,
+  "watertap_feed_volume_l_s": 16.642844555831847,
+  "surrogate_feed_proxy_definition": "Water-equivalent permeate / volumetric recovery, only when both are positive. Not measured feed or proof of the fixed-feed assumption.",
+  "baseline_low_power": {
+    "low_power_delivered_seconds": 208.5199999999996,
+    "surrogate_zero_pressure_seconds": 124.5599999999992,
+    "surrogate_feed_proxy_available_seconds": 96.02000000000035,
+    "surrogate_feed_proxy_median_l_s": 16.557903396008488,
+    "watertap_fixed_feed_pressure_range_bar": [
+      15.058881007058822,
+      50.81297609411765
+    ],
+    "surrogate_pressure_range_bar": [
+      0.0,
+      18.66469812
+    ],
+    "pressure_mae_bar": 25.78727056726553
+  },
+  "accumulator_low_power": {
+    "low_power_delivered_seconds": 228.09999999999997,
+    "surrogate_zero_pressure_seconds": 103.47999999999959,
+    "surrogate_feed_proxy_available_seconds": 100.81999999999994,
+    "surrogate_feed_proxy_median_l_s": 16.558111132397833,
+    "watertap_fixed_feed_pressure_range_bar": [
+      9.411764705882351,
+      50.788276047058815
+    ],
+    "surrogate_pressure_range_bar": [
+      0.0,
+      18.60636619
+    ],
+    "pressure_mae_bar": 24.153190653110048
+  },
+  "baseline_replay": {
+    "candidate_power_range_kw": [
+      108.0,
+      160.25
+    ],
+    "membrane_area_m2": 700.0,
+    "coverage": {
+      "pump_off": {
+        "seconds": 187.44000000000057,
+        "shaft_kwh": 0.0
+      },
+      "below_range": {
+        "seconds": 208.5199999999996,
+        "shaft_kwh": 3.316470206588611
+      },
+      "in_range": {
+        "seconds": 204.05999999999983,
+        "shaft_kwh": 8.62385638858444
+      },
+      "above_range": {
+        "seconds": 0.0,
+        "shaft_kwh": 0.0
+      }
+    },
+    "run_time_fraction_supported": 0.3400886637112094,
+    "pump_on_time_fraction_supported": 0.49459498763876125,
+    "pump_on_energy_fraction_supported": 0.7222462735709997,
+    "in_range_only": {
+      "candidate": {
+        "water_equivalent_subtotal_m3": 1.1800741565415724,
+        "shaft_energy_per_water_kwh_m3": 7.307893610566187,
+        "mean_ro_inlet_pressure_bar": 71.38513138674553
+      },
+      "production": {
+        "water_equivalent_subtotal_m3": 1.0136460680014694,
+        "shaft_energy_per_water_kwh_m3": 8.50775893166286,
+        "mean_ro_inlet_pressure_bar": 62.26113763523675
+      }
+    }
+  },
+  "accumulator_replay": {
+    "candidate_power_range_kw": [
+      108.0,
+      160.25
+    ],
+    "membrane_area_m2": 700.0,
+    "coverage": {
+      "pump_off": {
+        "seconds": 132.32000000000008,
+        "shaft_kwh": 0.0
+      },
+      "below_range": {
+        "seconds": 228.09999999999997,
+        "shaft_kwh": 3.4382032713749995
+      },
+      "in_range": {
+        "seconds": 239.59999999999994,
+        "shaft_kwh": 9.19710426493944
+      },
+      "above_range": {
+        "seconds": 0.0,
+        "shaft_kwh": 0.0
+      }
+    },
+    "run_time_fraction_supported": 0.39932002266591105,
+    "pump_on_time_fraction_supported": 0.5122942056874064,
+    "pump_on_energy_fraction_supported": 0.7278892293287321,
+    "in_range_only": {
+      "candidate": {
+        "water_equivalent_subtotal_m3": 1.13921503859099,
+        "shaft_energy_per_water_kwh_m3": 8.073194220043524,
+        "mean_ro_inlet_pressure_bar": 65.02911785089266
+      },
+      "production": {
+        "water_equivalent_subtotal_m3": 1.0118606289442102,
+        "shaft_energy_per_water_kwh_m3": 9.089299456720468,
+        "mean_ro_inlet_pressure_bar": 58.69891338773801
+      }
+    }
+  }
+}

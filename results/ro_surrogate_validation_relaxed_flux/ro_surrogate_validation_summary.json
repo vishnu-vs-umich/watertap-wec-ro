@@ -1,0 +1,202 @@
+{
+  "artifact": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\data\\surrogates\\ro_surrogate.json",
+  "artifact_sha256": "89ae992e3013f176ba73406ee944d070d6db5ba6ea0e8624c7630de78603f04c",
+  "training_data": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\data\\surrogates\\ro_data.pkl",
+  "training_data_sha256": "638ebae58c3ba743098cebc168ce68a94cebe8c858d270faed2be6ff7ddd80a8",
+  "validation_settings": {
+    "feed_salinity_g_per_l": 35.0,
+    "feed_temperature_K": 298.15,
+    "pump_efficiency": 0.8,
+    "feed_mass_flow_kg_s": 17.0,
+    "minimum_load_kw": 10.0,
+    "permeate_pressure_Pa": 101325.0,
+    "concentration_polarization": "calculated",
+    "mass_transfer_coefficient": "calculated",
+    "pressure_change": "calculated",
+    "outlet_water_flux_bound_mode": "relaxed_diagnostic",
+    "relaxed_outlet_water_flux_lower_bound_kg_m2_s": 1e-07,
+    "watertap_initialization": "Points are solved in descending pump-power order per membrane area. Each attempt seeds from the most recent successful higher-power solution; failed attempts do not replace the seed.",
+    "note": "These are current runner settings. The training dataset/artifact does not record historical backend or settings; historical equivalence cannot be verified."
+  },
+  "locations_and_units": {
+    "pressure_bar": "RO feed inlet pressure; bar",
+    "feed_interface_osmotic_pressure": "Calculated feed-side membrane-interface states at normalized positions x=0 and x=1; bar",
+    "permeate_osmotic_pressure": "WaterTAP permeate-side states at normalized positions x=0 and x=1; bar",
+    "hydraulic_pressure_difference": "Feed-side hydraulic pressure minus permeate-side pressure at matching x=0 and x=1 positions; bar",
+    "net_driving_pressure": "Local feed-interface minus permeate hydraulic pressure, less the local osmotic-pressure difference; bar. Includes calculated concentration polarization, not a fixed osmotic threshold.",
+    "accumulator_pressure": "Not modeled or inferred by this single RO unit validation."
+  },
+  "training_data_provenance": {
+    "rows": 100,
+    "pump_power_bounds_kw": [
+      30.0,
+      175.0
+    ],
+    "pump_power_unique_count": 25,
+    "membrane_area_values_m2": [
+      400.0,
+      600.0,
+      800.0,
+      1000.0
+    ],
+    "zero_flow_rows": 62,
+    "flow_column_missing_count": 0,
+    "status_or_provenance_recorded": false,
+    "historical_zero_flow_interpretation": "Indistinguishable: the preserved table has no solve-status fields; zero-flow rows may be valid no-production results or values substituted after initialization/solver failures by the legacy runner.",
+    "historical_backend_and_settings_verified": false
+  },
+  "counts": {
+    "total_points": 48,
+    "successful_points": 26,
+    "in_bounds_successful_points": 26,
+    "initialization_failures": 21,
+    "solver_failures": 0,
+    "result_extraction_failures": 0,
+    "intentional_pump_off": 1,
+    "water_tap_production_class_agreement_fraction": 0.9230769230769231,
+    "production_class_agreement_evaluable_points": 26,
+    "production_class_agreement_scope": "In-bounds successful WaterTAP points only; failed WaterTAP points are unresolved and excluded.",
+    "meaningful_false_positive_evaluable_points": 0,
+    "meaningful_false_positive_scope": "Successful in-bounds WaterTAP zero/negligible-production points only; failed WaterTAP points are unresolved.",
+    "meaningful_false_positives": 0,
+    "unresolved_positive_surrogate_predictions_at_failed_points": 7
+  },
+  "unresolved_positive_surrogate_predictions": [
+    {
+      "p_pump_kw": 24.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.024109618468154796,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 26.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.03866331823351483,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 28.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.0424273393650955,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 30.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.03489377777031233,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 32.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.016610164156697,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 58.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.05962647579879962,
+      "water_tap_status": "initialization_failure"
+    },
+    {
+      "p_pump_kw": 60.0,
+      "membrane_area_m2": 700.0,
+      "surrogate_permeate_m3_h": 0.10136765870194873,
+      "water_tap_status": "initialization_failure"
+    }
+  ],
+  "in_bounds_errors": {
+    "pressure_mae_bar": 28.140818265141654,
+    "pressure_p95_absolute_error_bar": 37.47042449352858,
+    "pressure_max_absolute_error_bar": 41.393106025502874,
+    "flow_mae_m3_h": 3.9197944597164236,
+    "near_zero_flow_mae_m3_h": null,
+    "near_zero_flow_max_absolute_error_m3_h": null,
+    "positive_flow_mae_m3_h": 3.9197944597164236,
+    "positive_flow_pass_fraction": 0.038461538461538464,
+    "recovery_mae_fraction": 0.065758435384476,
+    "specific_energy_mae_kwh_m3": null
+  },
+  "proposed_acceptance_criteria": {
+    "minimum_in_bounds_converged_points": 20,
+    "pressure_mae_bar_max": 2.0,
+    "pressure_p95_absolute_error_bar_max": 5.0,
+    "near_zero_flow_absolute_error_m3_h_max": 0.1,
+    "positive_flow_absolute_error_m3_h_max": "max(0.5, 10% of WaterTAP flow)",
+    "positive_flow_points_meeting_tolerance_fraction_min": 0.95,
+    "production_class_agreement_fraction_min": 0.95,
+    "meaningful_false_positives_allowed": 0,
+    "interpretation": "Provisional engineering tolerances for agreement with this WaterTAP implementation, emphasizing false positive flow near onset. Passing does not establish agreement with experimental measurements or validate the physical model."
+  },
+  "conclusion_scope": "This comparison assesses numerical agreement with the configured WaterTAP RO model only, not validation against experimental measurements.",
+  "active_artifact_metadata": {
+    "path": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\data\\surrogates\\ro_surrogate.json",
+    "sha256": "89ae992e3013f176ba73406ee944d070d6db5ba6ea0e8624c7630de78603f04c",
+    "surrogate_type": "rbf",
+    "input_labels": [
+      "p_pump_kw",
+      "membrane_area_m2"
+    ],
+    "output_labels": [
+      "permeate_m3_h",
+      "specific_energy_kwh_m3",
+      "pressure_bar",
+      "recovery"
+    ],
+    "input_bounds": {
+      "p_pump_kw": [
+        30.0,
+        175.0
+      ],
+      "membrane_area_m2": [
+        400.0,
+        1000.0
+      ]
+    },
+    "output_models": {
+      "permeate_m3_h": {
+        "basis_function": "gaussian",
+        "sigma": 5.0,
+        "regularization_parameter": 0.0075,
+        "rmse": 0.027876226437631615,
+        "R2": 0.9933517344608792,
+        "encoded_training_centres": 80,
+        "contains_nonfinite_weights": false
+      },
+      "specific_energy_kwh_m3": {
+        "basis_function": "gaussian",
+        "sigma": 0.001,
+        "regularization_parameter": 1e-05,
+        "rmse": null,
+        "R2": null,
+        "encoded_training_centres": 80,
+        "contains_nonfinite_weights": true
+      },
+      "pressure_bar": {
+        "basis_function": "gaussian",
+        "sigma": 5.0,
+        "regularization_parameter": 0.01,
+        "rmse": 0.061641381350262,
+        "R2": 0.9792545866867676,
+        "encoded_training_centres": 80,
+        "contains_nonfinite_weights": false
+      },
+      "recovery": {
+        "basis_function": "gaussian",
+        "sigma": 5.0,
+        "regularization_parameter": 0.0075,
+        "rmse": 0.027877016740471057,
+        "R2": 0.9933513507736657,
+        "encoded_training_centres": 80,
+        "contains_nonfinite_weights": false
+      }
+    },
+    "provenance_recorded": false
+  },
+  "output_files": {
+    "csv": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\results\\ro_surrogate_validation_relaxed_flux\\ro_surrogate_validation.csv",
+    "comparison_plot": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\results\\ro_surrogate_validation_relaxed_flux\\ro_surrogate_validation_comparison.png",
+    "error_plot": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\results\\ro_surrogate_validation_relaxed_flux\\ro_surrogate_validation_errors.png",
+    "summary_json": "C:\\Users\\VVIJAYAS\\OneDrive - NLR\\Documents\\Python Projects\\watertap-wec-ro\\results\\ro_surrogate_validation_relaxed_flux\\ro_surrogate_validation_summary.json"
+  }
+}

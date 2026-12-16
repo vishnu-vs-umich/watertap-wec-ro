@@ -1,0 +1,204 @@
+{
+  "scope": "Offline assumed setup, not actual hardware validation",
+  "setup": {
+    "nominal_feed_m3_h": 59.91424040099464,
+    "nominal_feed_kg_s": 17.0,
+    "nominal_inlet_bar_abs": 75.0,
+    "pump_efficiency": 0.7695937371507449,
+    "valve_coefficient": 0.03975302939992621,
+    "channel_coefficient": 0.00846497239619526,
+    "permeance": 0.637895459298342
+  },
+  "nominal_speed_rpm_assumed": 300.0,
+  "effective_net_onset_bar_assumed": 28.0,
+  "ambient_bar_abs": 1.01325,
+  "valve_residual_limit_bar": 2.0,
+  "nominal_hydraulic_point": {
+    "feed_m3_h": 59.91424040099464,
+    "feed_kg_s": 17.0,
+    "inlet_bar_abs": 74.9999999999999,
+    "load_model_retentate_bar_abs": 55.16163019487314,
+    "pump_rpm": 300.0
+  },
+  "hydraulic_artifact_sha256": "c0b8c5a2ea4d2e6784f84c5881d17cb251c6083a1251b3e4ef6e7ac7221d77f2",
+  "nominal_reference_sha256": "4fc27ca9dfff79773a2aee7bc545a13aaf645d66ca7bffbca419fc37a44839e7",
+  "production_artifact_sha256": "20752e77a359e75fe2b7e7b56f490f905337cd304e7d2ebfeed295e5ee188434",
+  "cases": {
+    "without_accumulator": {
+      "trace_sha256": "7c6169e8f3c7bcc7f41b5c91ea45bb5da88149925cfcd0b2d2f756717168aecd",
+      "coverage": {
+        "all_pump_on": {
+          "seconds": 412.5799999999994,
+          "kwh": 11.940326595173048,
+          "statuses": {
+            "inside_checked_hydraulics": {
+              "seconds": 9.060000000000123,
+              "kwh": 0.09524699540094565,
+              "power_range_kw": [
+                36.73004652,
+                38.90448456
+              ]
+            },
+            "outside_checked_hydraulics": {
+              "seconds": 403.5199999999993,
+              "kwh": 11.845079599772102,
+              "power_range_kw": [
+                32.00012214,
+                160.0
+              ]
+            }
+          },
+          "calculated_hydraulic_range": {
+            "feed_kg_s": [
+              7.6839131557322515,
+              17.0
+            ],
+            "inlet_bar_abs": [
+              33.751244958485096,
+              74.9999999999999
+            ]
+          }
+        },
+        "20_to_below_32_kw": {
+          "seconds": 0.0,
+          "kwh": 0.0,
+          "statuses": {},
+          "calculated_hydraulic_range": {}
+        },
+        "32_to_50_kw": {
+          "seconds": 101.83999999999966,
+          "kwh": 1.04553521543922,
+          "statuses": {
+            "inside_checked_hydraulics": {
+              "seconds": 9.060000000000123,
+              "kwh": 0.09524699540094565,
+              "power_range_kw": [
+                36.73004652,
+                38.90448456
+              ]
+            },
+            "outside_checked_hydraulics": {
+              "seconds": 92.77999999999953,
+              "kwh": 0.9502882200382742,
+              "power_range_kw": [
+                32.00012214,
+                49.99935064
+              ]
+            }
+          },
+          "calculated_hydraulic_range": {
+            "feed_kg_s": [
+              7.6839131557322515,
+              9.654209606169998
+            ],
+            "inlet_bar_abs": [
+              33.751244958485096,
+              41.72600855094193
+            ]
+          }
+        }
+      }
+    },
+    "with_accumulator": {
+      "trace_sha256": "3fd464bd79f698811291539fe11ca8f45f7b48eadecb67fbe722c77a2e8371db",
+      "coverage": {
+        "all_pump_on": {
+          "seconds": 471.47999999999996,
+          "kwh": 12.569011822626331,
+          "statuses": {
+            "inside_checked_hydraulics": {
+              "seconds": 13.31999999999994,
+              "kwh": 0.12451615636505489,
+              "power_range_kw": [
+                28.59482784,
+                38.82644758
+              ]
+            },
+            "outside_checked_hydraulics": {
+              "seconds": 458.15999999999997,
+              "kwh": 12.444495666261274,
+              "power_range_kw": [
+                20.0,
+                132.8110962
+              ]
+            }
+          },
+          "calculated_hydraulic_range": {
+            "feed_kg_s": [
+              6.402955269185347,
+              15.562170515297623
+            ],
+            "inlet_bar_abs": [
+              25.567824745610086,
+              68.10159540302966
+            ]
+          }
+        },
+        "20_to_below_32_kw": {
+          "seconds": 58.84000000000019,
+          "kwh": 0.3961354225321124,
+          "statuses": {
+            "inside_checked_hydraulics": {
+              "seconds": 6.6200000000000365,
+              "kwh": 0.054220840884167,
+              "power_range_kw": [
+                28.59482784,
+                30.51482784
+              ]
+            },
+            "outside_checked_hydraulics": {
+              "seconds": 52.220000000000155,
+              "kwh": 0.34191458164794536,
+              "power_range_kw": [
+                20.0,
+                31.95482784
+              ]
+            }
+          },
+          "calculated_hydraulic_range": {
+            "feed_kg_s": [
+              6.402955269185347,
+              7.678250877193592
+            ],
+            "inlet_bar_abs": [
+              25.567824745610086,
+              33.729014502050916
+            ]
+          }
+        },
+        "32_to_50_kw": {
+          "seconds": 53.49999999999997,
+          "kwh": 0.6025352918115554,
+          "statuses": {
+            "inside_checked_hydraulics": {
+              "seconds": 6.699999999999903,
+              "kwh": 0.07029531548088788,
+              "power_range_kw": [
+                36.75482784,
+                38.82644758
+              ]
+            },
+            "outside_checked_hydraulics": {
+              "seconds": 46.80000000000007,
+              "kwh": 0.5322399763306676,
+              "power_range_kw": [
+                32.0,
+                50.0
+              ]
+            }
+          },
+          "calculated_hydraulic_range": {
+            "feed_kg_s": [
+              7.6838978929656685,
+              9.654272698322854
+            ],
+            "inlet_bar_abs": [
+              33.751185030382096,
+              41.72627123496967
+            ]
+          }
+        }
+      }
+    }
+  }
+}

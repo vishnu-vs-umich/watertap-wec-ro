@@ -1,0 +1,36 @@
+{
+  "training_points": 23,
+  "holdout_points": 25,
+  "candidate": {
+    "pressure_bar_mae": 0.0,
+    "permeate_m3_h_mae": 0.0011959731787355564,
+    "recovery_mae": 2.0061281135117515e-05,
+    "specific_energy_kwh_m3_mae": 0.0007524534384093329,
+    "pressure_p95_bar": 0.0,
+    "flow_max_error_m3_h": 0.0032252550597338114,
+    "positive_flow_pass_fraction": 1.0,
+    "production_class_agreement": 1.0
+  },
+  "production_baseline_same_holdout": {
+    "pressure_bar_mae": 13.008563114896692,
+    "permeate_m3_h_mae": 3.0733346989508643,
+    "recovery_mae": 0.05155648831700301,
+    "specific_energy_kwh_m3_mae": null,
+    "pressure_p95_bar": 30.990447622836324,
+    "flow_max_error_m3_h": 5.528850798815141,
+    "positive_flow_pass_fraction": 0.2,
+    "production_class_agreement": 1.0
+  },
+  "positive_region_checks": {
+    "at_least_20_holdout_points": true,
+    "pressure_mae": true,
+    "pressure_p95": true,
+    "positive_flow_tolerance": true,
+    "production_class_agreement": true,
+    "recovery_mae": true,
+    "pressure_cap_holdout": true
+  },
+  "passed_positive_region_checks": true,
+  "near_zero_and_false_positive_checks": "Not evaluated: no such reference cases.",
+  "scope": "Numerical WaterTAP agreement only; no runtime integration or physical validation."
+}

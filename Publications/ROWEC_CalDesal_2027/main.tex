@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\title{From Waves to Water: Integrated Co-Simulation and Techno-Economic Assessment of Wave-Powered Reverse Osmosis Desalination}
+\author{Vishnu Vijayasankar\textsuperscript{1}, Trent Dillon\textsuperscript{1},
+Sahand Sabet\textsuperscript{1}\\
+Kurby Sitterley\textsuperscript{1},
+Dave Ogden\textsuperscript{2}, Salman Husain\textsuperscript{1},
+Mike Lawson\textsuperscript{1}\\
+\small
+\textsuperscript{1}National Laboratory of the Rockies (NLR);
+\textsuperscript{2}SimOcean\\
+Presenter: Vishnu Vijayasankar \quad
+Email: \texttt{Vishnu.Vijayasankar@nlr.gov}\\
+Phone: \texttt{+1 540 449 6986}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\textbf{Priority topic:} Technology, Energy, and Operating Performance
+
+\textbf{Additional topic:} Economics, Financing, and the Investor Perspective
+
+\textbf{Preferred format:} \texttt{PRESENTATION}
+
+\begin{abstract}
+Can wave-to-water modeling guide California desalination planning?
+ROWEC couples SEA-Stack, NLR's wave-energy converter (WEC) and hydraulic
+modeling framework, with WaterTAP (Water Treatment Technoeconomic Assessment
+Platform), an open-source water-treatment process model
+\cite{Atia_WaterTAP_1_0_Release_2024}. SEA-Stack uses HydroChrono for
+hydrodynamics \cite{Ogden2023}.
+ROWEC 1.0 exchanges data every 0.02 s, feeding simulated RO demand back to
+PTO loading and WEC response. Time-domain simulations, PTO sweeps, and accumulator studies characterize
+simulated production and operating limits; unstable cases are identified
+before hardware testing. Figure~\ref{fig:coupling}
+summarizes the WEC--RO feedback and optimization loop for minimizing
+levelized cost of water (LCOW), while Figure~\ref{fig:pto-sweep} shows
+simulated peak torque and 10-minute water production across wave heights and
+PTO speeds, including failed or diverged cases.
+
+Oneka Technologies, a wave-powered desalination developer, partnered with
+the City of Fort Bragg on the ResilienSea pilot, which reported initial
+production of 5,500--18,000 gallons/day under wave heights of 2.5--8 ft,
+with average product-water salinity near 100 ppm
+\cite{oneka2026fortbragg}. At the upper reported production rate, this is
+equivalent to approximately 1,360 daily allocations of 50 L/person, before
+accounting for system uptime or distribution losses. A 1-MGD conventional
+desalination benchmark, using electricity consumption of 7--10 kWh/m$^3$ and
+an emissions factor of 0.50 kg CO$_2$/kWh, corresponds to an estimated
+4,830--6,900 tCO$_2$/year in gross avoided emissions, before lifecycle effects.
+
+The Fort Bragg pilot illustrates why California needs integrated assessment:
+production varies with wave conditions, while planned intake and brine
+monitoring address environmental performance beyond output
+\cite{oneka2026fortbragg}. ROWEC 1.0 can screen sites by wave climate, water
+demand, and equipment limits, helping prioritize field measurements and
+controlled validation. ROWEC 1.0 results are simulation-based and require field validation.
+Reliability and lifecycle-emissions assessments, multi-device co-design, and
+safe adaptive control are future work.
+\end{abstract}
+
+\noindent\textbf{Keywords:} wave-powered desalination; wave-energy converters;
+reverse osmosis; co-simulation; California; site screening; techno-economic
+assessment
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{figures/rowec_coupling.png}
+    \caption{ROWEC 1.0 co-simulation and assessment workflow. The diagram
+    shows WEC angular velocity passed to the RO model and PTO torque fed back
+    to the WEC model.}
+    \label{fig:coupling}
+
+    \vspace{0.5cm}
+
+    \includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{figures/rowec_pto_sweep.png}
+    \caption{Simulated peak feedback torque and 10-minute water production
+    across wave heights and PTO-rated angular speeds; red markers indicate
+    failed or diverged runs.}
+    \label{fig:pto-sweep}
+\end{figure}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

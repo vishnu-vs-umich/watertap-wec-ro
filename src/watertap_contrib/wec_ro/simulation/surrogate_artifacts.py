@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import math
 from dataclasses import dataclass, field
@@ -10,6 +11,8 @@ import pandas as pd
 from idaes.core.surrogate.pysmo_surrogate import PysmoSurrogate
 
 from .checked_ro_surrogate import ROCandidate
+from .coupled_ro_surrogate import FORMAT as COUPLED_FORMAT
+from .coupled_ro_surrogate import CoupledROCandidate
 
 _logger = logging.getLogger(__name__)
 
@@ -43,8 +46,11 @@ class SurrogateArtifacts:
         return self.root / "ro_checked_700m2.json"
 
     @cached_property
-    def _checked_ro(self) -> ROCandidate | None:
+    def _checked_ro(self) -> ROCandidate | CoupledROCandidate | None:
         if self.checked_ro_surrogate.exists():
+            payload = json.loads(self.checked_ro_surrogate.read_text(encoding="utf-8"))
+            if payload.get("format") == COUPLED_FORMAT:
+                return CoupledROCandidate.from_payload(payload, self.checked_ro_surrogate)
             return ROCandidate.load(self.checked_ro_surrogate)
         return None
 
@@ -113,7 +119,11 @@ class SurrogateArtifacts:
             raise ValueError("RO surrogate inputs must be finite.")
         candidate = self._checked_ro
         if candidate is not None and candidate.supports(p_pump_kw, membrane_area_m2):
-            return candidate.evaluate(p_pump_kw, membrane_area_m2), "watertap_checked_700m2"
+            source = (
+                "watertap_coupled_700m2" if isinstance(candidate, CoupledROCandidate)
+                else "watertap_checked_700m2"
+            )
+            return candidate.evaluate(p_pump_kw, membrane_area_m2), source
 
         source = "legacy_unvalidated"
         if p_pump_kw > 0 and source not in self._warnings:

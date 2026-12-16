@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 
 import numpy as np
 import pytest
@@ -20,17 +21,14 @@ def test_production_ro_routes_exact_envelope_and_preserves_legacy(caplog):
     artifacts = SurrogateArtifacts(
         root=Path(__file__).resolve().parents[1] / "data" / "surrogates"
     )
-    for power, flow in [
-        (107.05, 9.409495107625082),
-        (108.0, 9.61193234771659),
-        (160.25, 22.89118926422348),
-    ]:
+    assert artifacts.checked_ro_power_bounds(700.0) == (20.0, 160.0)
+    for power, flow in [(20.0, 0.3310784390134561), (160.0, 22.89118926422348)]:
         result, source = artifacts.eval_ro_with_source(power, 700.0)
-        assert source == "watertap_checked_700m2"
+        assert source == "watertap_coupled_700m2"
         assert result["permeate_m3_h"] == pytest.approx(flow)
         assert result["specific_energy_kwh_m3"] == pytest.approx(power / flow)
 
-    for power, area in [(107.0499, 700.0), (160.2501, 700.0), (108.0, 700.0001)]:
+    for power, area in [(19.9999, 700.0), (160.0001, 700.0), (108.0, 700.0001)]:
         result, source = artifacts.eval_ro_with_source(power, area)
         assert source == "legacy_unvalidated"
         np.testing.assert_allclose(
@@ -47,6 +45,24 @@ def test_invalid_checked_artifact_does_not_fall_back(tmp_path):
     artifacts.checked_ro_surrogate.write_text('{"format":"unknown"}', encoding="utf-8")
     with pytest.raises(ValueError, match="Unsupported checked RO surrogate format"):
         artifacts.eval_ro_with_source(120.0, 700.0)
+
+
+def test_coupled_runtime_interpolates_and_rejects_malformed_knots(tmp_path):
+    artifacts = _artifacts(tmp_path)
+    artifacts.ensure_dirs()
+    source = Path(__file__).resolve().parents[1] / "data" / "surrogates" / "ro_checked_700m2.json"
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    artifacts.checked_ro_surrogate.write_text(json.dumps(payload), encoding="utf-8")
+    result = artifacts.eval_ro(21, 700)
+    assert result["pressure_bar"] == pytest.approx(np.mean(payload["pressure_bar"][:2]))
+    assert result["recovery"] == pytest.approx(
+        sum(payload["permeate_volume_m3_h"][:2]) / sum(payload["feed_volume_m3_h"][:2])
+    )
+    payload["pump_knots_kw"][1] = 20
+    artifacts.checked_ro_surrogate.write_text(json.dumps(payload), encoding="utf-8")
+    artifacts.clear_cache()
+    with pytest.raises(ValueError, match="Invalid coupled"):
+        artifacts.eval_ro(21, 700)
 
 
 def test_train_artifacts_exist_and_load(tmp_path):

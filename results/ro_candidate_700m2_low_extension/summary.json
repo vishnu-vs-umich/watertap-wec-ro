@@ -1,0 +1,39 @@
+{
+  "scope": "Offline numerical agreement with WaterTAP 0D at 700 m2, original bounds",
+  "extension_kw": [
+    107.05,
+    108.0
+  ],
+  "holdout_points": 21,
+  "holdout_checked": 21,
+  "passed": true,
+  "candidate": {
+    "pressure_bar_mae": 0.0,
+    "permeate_m3_h_mae": 6.836549534821892e-06,
+    "recovery_mae": 1.1467606589718063e-07,
+    "specific_energy_kwh_m3_mae": 8.163656087219129e-06,
+    "pressure_p95_bar": 0.0,
+    "flow_max_error_m3_h": 1.560227483565768e-05,
+    "positive_flow_pass_fraction": 1.0,
+    "production_class_agreement": 1.0
+  },
+  "legacy": {
+    "pressure_bar_mae": 32.43921264628976,
+    "permeate_m3_h_mae": 5.571718156954357,
+    "recovery_mae": 0.09346911608317082,
+    "specific_energy_kwh_m3_mae": null,
+    "pressure_p95_bar": 32.70069275605685,
+    "flow_max_error_m3_h": 5.597616318235625,
+    "positive_flow_pass_fraction": 0.0,
+    "production_class_agreement": 1.0
+  },
+  "checks": {
+    "at_least_20_holdouts": true,
+    "finite_candidate_outputs": true,
+    "flow_tolerance": true,
+    "pressure_mae": true,
+    "pressure_p95": true,
+    "recovery_mae": true,
+    "production_class": true
+  }
+}
